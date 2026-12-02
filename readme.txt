@@ -1,4 +1,4 @@
-RegistryExtreme 1.1 - the Windows registry in Total Commander (file system plugin, 32 and 64 bit)
+RegistryExtreme 1.1.1 - the Windows registry in Total Commander (file system plugin, 32 and 64 bit)
 =====================================================================================================
 
 RegistryExtreme shows the Windows registry as a virtual folder in Network Neighborhood
@@ -13,7 +13,7 @@ Requires Windows 7 or later (snapshots: Windows 8 or later). Developed on Window
 Total Commander 11.58 (64-bit).
 
 INSTALLATION
-  Open RegistryExtreme-1.1.zip in Total Commander and confirm. Then: Network Neighborhood
+  Open RegistryExtreme-1.1.1.zip in Total Commander and confirm. Then: Network Neighborhood
   (\\\ in the command line) -> "RegistryExtreme", or type  cd \\\RegistryExtreme\
   The plugin keeps a few files next to itself, so its folder must be writable.
   Changing HKEY_LOCAL_MACHINE needs Total Commander to run as administrator.
@@ -86,5 +86,6 @@ LIMITS
   cleanup and the whole-registry search work on the local registry only. The remote registry needs the
   Remote Registry service and an administrator account on the other computer.
 
+Tweaks marked "WinUtil (MIT)" are data from the WinUtil project (c) CT Tech Group LLC, MIT licence, see NOTICE.txt.
 Freeware, see LICENSE.txt. Source code is not published.
 Home page, screenshots, changelog: https://github.com/sergiokapone/tc-registryextreme

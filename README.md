@@ -11,7 +11,7 @@
 - **Repair and tuning tools (1.1).** Load the registry hives of another Windows (offline repair), **Autoruns** with signature check, a **permissions** dialog, a catalogue of reversible **tweaks**, **compare two keys / `.reg` files** with a live **watch**, and the **registry of another computer**. See [Repair and tuning tools](#repair-and-tuning-tools).
 - Windows and messages in **English, Ukrainian and Russian** (follow Total Commander), light and dark theme, 32-bit and 64-bit, only system DLLs, no installer, no driver, no network (except the remote registry you ask for).
 
-Freeware. Version **1.1**. [Download](https://github.com/sergiokapone/tc-registryextreme/releases/latest)
+Freeware. Version **1.1.1**. [Download](https://github.com/sergiokapone/tc-registryextreme/releases/latest)
 
 [![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — RegistryExtreme is free; if it is useful to you, a small donation helps to keep it going.
 
@@ -41,7 +41,7 @@ Freeware. Version **1.1**. [Download](https://github.com/sergiokapone/tc-registr
 
 ## Installation
 
-1. Download `RegistryExtreme-1.1.zip` from the [releases page](https://github.com/sergiokapone/tc-registryextreme/releases/latest).
+1. Download `RegistryExtreme-1.1.1.zip` from the [releases page](https://github.com/sergiokapone/tc-registryextreme/releases/latest).
 2. Open the zip in Total Commander (Enter on it) and confirm the installation. Total Commander copies the plugin to its `plugins\wfx\RegistryExtreme` folder and registers it.
 3. Open **Network Neighborhood** (the "Network" button of the drive bar, or type `\\\` in the command line) and enter **RegistryExtreme**. Or type `cd \\\RegistryExtreme\` in the command line, or put that command on a button.
 
@@ -291,6 +291,10 @@ The settings are optional and live in `RegistryExtreme.ini` next to the plugin (
 
 ## Changelog
 
+### 1.1.1 (2026-12-02)
+
+- **Tweaks:** 14 more registry tweaks imported from the open-source WinUtil project (MIT, see `NOTICE.txt`), shown as the group **WinUtil (MIT)**; a filter box in the Tweaks window.
+
 ### 1.1 (2026-12-02)
 
 - **Offline hives:** load hive files of another Windows (or all of them at once) under `HKEY_LOCAL_MACHINE\RE_…`, unload.
@@ -312,6 +316,10 @@ First public release.
 - Conservative cleanup of dead references (Uninstall, App Paths, Run, MUICache, SharedDLLs).
 - Bookmarks, the **Open in regedit** row, a `goto` command that understands regedit paths.
 - English, Ukrainian and Russian; light and dark theme; backups before every deletion.
+
+## Third-party data
+
+The tweaks in the group **WinUtil (MIT)** (registry path, value, original value, title, description) come from [WinUtil](https://github.com/ChrisTitusTech/winutil) by CT Tech Group LLC, MIT licence; the licence text is in `NOTICE.txt`. Only data is used, no code.
 
 ## License
 
