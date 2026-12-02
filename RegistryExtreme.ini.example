@@ -15,3 +15,5 @@ BackupDeleted=1
 ;SnapshotDir=%USERPROFILE%\Snaps
 ; the " -Open in regedit- " row in every key (1 = show, 0 = hide)
 ShowRegeditEntry=1
+; service rows (Add Value, Search, Autoruns ...) are placed after the keys and values by an invisible leading character (1 = yes, 0 = plain names)
+ServiceRowsLast=1

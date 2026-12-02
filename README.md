@@ -11,7 +11,7 @@
 - **Repair and tuning tools (1.1).** Load the registry hives of another Windows (offline repair), **Autoruns** with signature check, a **permissions** dialog, a catalogue of reversible **tweaks**, **compare two keys / `.reg` files** with a live **watch**, and the **registry of another computer**. See [Repair and tuning tools](#repair-and-tuning-tools).
 - Windows and messages in **English, Ukrainian and Russian** (follow Total Commander), light and dark theme, 32-bit and 64-bit, only system DLLs, no installer, no driver, no network (except the remote registry you ask for).
 
-Freeware. Version **1.1.1**. [Download](https://github.com/sergiokapone/tc-registryextreme/releases/latest)
+Freeware. Version **1.1.2**. [Download](https://github.com/sergiokapone/tc-registryextreme/releases/latest)
 
 [![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — RegistryExtreme is free; if it is useful to you, a small donation helps to keep it going.
 
@@ -41,7 +41,7 @@ Freeware. Version **1.1.1**. [Download](https://github.com/sergiokapone/tc-regis
 
 ## Installation
 
-1. Download `RegistryExtreme-1.1.1.zip` from the [releases page](https://github.com/sergiokapone/tc-registryextreme/releases/latest).
+1. Download `RegistryExtreme-1.1.2.zip` from the [releases page](https://github.com/sergiokapone/tc-registryextreme/releases/latest).
 2. Open the zip in Total Commander (Enter on it) and confirm the installation. Total Commander copies the plugin to its `plugins\wfx\RegistryExtreme` folder and registers it.
 3. Open **Network Neighborhood** (the "Network" button of the drive bar, or type `\\\` in the command line) and enter **RegistryExtreme**. Or type `cd \\\RegistryExtreme\` in the command line, or put that command on a button.
 
@@ -265,6 +265,7 @@ The settings are optional and live in `RegistryExtreme.ini` next to the plugin (
 | `View` | `0` native (default), `32` the 32-bit view, `64` the 64-bit view |
 | `BackupDeleted` | `1` (default): save deleted keys and values as `.reg` in `Deleted\` first; `0` off |
 | `ShowRegeditEntry` | `1` (default): the ` -Open in regedit- ` row in every key; `0` hides it |
+| `ServiceRowsLast` | `1` (default): the service rows (` -Add Value- `, ` -Search- `, ` -Autoruns- ` …) sort after the keys and values, by an invisible leading character in their name; `0` = plain names |
 | `SnapshotIgnore` | extra keys that snapshots skip, full paths separated by `;` |
 | `SnapshotDir` | folder for snapshots (and the `Undo` and `Cleaner` backups in it); env variables allowed, a relative path is relative to the plugin folder; default `%USERPROFILE%\Snaps` |
 
@@ -290,6 +291,12 @@ The settings are optional and live in `RegistryExtreme.ini` next to the plugin (
 - Developed on Windows 10 with Total Commander 11.58 (64-bit); the 32-bit build is built from the same source.
 
 ## Changelog
+
+### 1.1.2 (2026-12-02)
+
+- Fixed: with Quick View in the other panel, the cursor on a service row (` -Add Value- ` …) ended in "error loading file"; such rows now give a one-line hint text (also for F3 / F5).
+- Fixed: column headers were in English when Total Commander asked for them before the plugin had read the language.
+- Service rows now sort after the keys and values (an invisible leading character; `ServiceRowsLast=0` turns it off). The default column view no longer shows the extension column.
 
 ### 1.1.1 (2026-12-02)
 
