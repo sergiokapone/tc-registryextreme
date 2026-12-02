@@ -64,6 +64,7 @@ CLEANUP
 SETTINGS (optional, RegistryExtreme.ini next to the plugin, see RegistryExtreme.ini.example)
   Language=auto|uk|ru|en   Theme=auto|light|dark   View=0|32|64   BackupDeleted=1|0
   ShowRegeditEntry=1|0     SnapshotIgnore=<key>;<key>
+  SnapshotDir=<folder>     where snapshots, Undo and Cleaner backups are kept (default: %USERPROFILE%\Snaps)
 
 LIMITS
   HKLM changes need administrator rights. Names longer than 259 characters are cut. Snapshots do not

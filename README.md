@@ -211,6 +211,7 @@ The settings are optional and live in `RegistryExtreme.ini` next to the plugin (
 | `BackupDeleted` | `1` (default): save deleted keys and values as `.reg` in `Deleted\` first; `0` off |
 | `ShowRegeditEntry` | `1` (default): the ` -Open in regedit- ` row in every key; `0` hides it |
 | `SnapshotIgnore` | extra keys that snapshots skip, full paths separated by `;` |
+| `SnapshotDir` | folder for snapshots (and the `Undo` and `Cleaner` backups in it); env variables allowed, a relative path is relative to the plugin folder; default `%USERPROFILE%\Snaps` |
 
 **Files the plugin creates next to itself:** `Bookmarks.ini`, `Snapshots\` (`*.resnap`, with `Undo\` and `Cleaner\`), `Deleted\`.
 
