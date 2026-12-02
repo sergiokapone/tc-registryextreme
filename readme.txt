@@ -1,4 +1,4 @@
-RegistryExtreme 1.0 - the Windows registry in Total Commander (file system plugin, 32 and 64 bit)
+RegistryExtreme 1.1 - the Windows registry in Total Commander (file system plugin, 32 and 64 bit)
 =====================================================================================================
 
 RegistryExtreme shows the Windows registry as a virtual folder in Network Neighborhood
@@ -8,12 +8,12 @@ move keys and values, search the whole registry, take snapshots, compare them wi
 now and roll back the changes you choose, and clean the leftovers of programs that are gone.
 Everything that is deleted, rolled back or cleaned is saved as a .reg file first.
 Windows and messages follow the language (English, Ukrainian, Russian) and the dark theme of
-Total Commander. Only system DLLs; no installer, no driver, no network.
+Total Commander. Only system DLLs; no installer, no driver, no network (except the remote registry you ask for).
 Requires Windows 7 or later (snapshots: Windows 8 or later). Developed on Windows 10 and
 Total Commander 11.58 (64-bit).
 
 INSTALLATION
-  Open RegistryExtreme-1.0.zip in Total Commander and confirm. Then: Network Neighborhood
+  Open RegistryExtreme-1.1.zip in Total Commander and confirm. Then: Network Neighborhood
   (\\\ in the command line) -> "RegistryExtreme", or type  cd \\\RegistryExtreme\
   The plugin keeps a few files next to itself, so its folder must be writable.
   Changing HKEY_LOCAL_MACHINE needs Total Commander to run as administrator.
@@ -37,12 +37,26 @@ KEYS
   Alt+Enter              open the current key in regedit
   F5 of a .reg file into the plugin imports it (after a question)
 
+REPAIR AND TUNING TOOLS (1.1)
+  -Load hive-       load SYSTEM / SOFTWARE / NTUSER.DAT ... of another Windows as HKLM\RE_<drive>_<name>
+                    (one file, or all hives of a ...\System32\config folder); -Unload hive- or: unload all
+  -Autoruns-        everything that starts with Windows (Run, Winlogon, AppInit, IFEO, services, drivers,
+                    shell extensions, Active Setup, Startup folders, logon tasks) with file / signature /
+                    company check; disable a Run entry, delete what is safe (.reg backup first)
+  -Permissions-     the Windows permissions / owner dialog for the key
+  -Tweaks-          reversible settings (Explorer, taskbar, privacy, system) with a .reg backup first
+  -Compare keys-    two keys or .reg files (A, B) -> added / removed / changed; "Watch" follows a key live
+  -Connect remote-  the registry of another computer (Remote Registry service + admin account needed)
+
 COMMANDS (type in the command line while the plugin panel is active)
   goto <path>   go to a key; regedit paths are accepted (Computer\HKLM\..., HKCU\..., quotes)
   find [text]   search window         snap    new snapshot (of the current key)
   clean         cleanup window        bm [name]   bookmark the current key
   new           new value             export  save the current key as a .reg file
-  regedit       open regedit here     copypath   copy the path of the current key
+  regedit       open regedit here     copypath [ps|reg]   copy the path of the current key
+  load [file]   offline hive          unload [all]   unload it         auto   Autoruns window
+  tweaks        Tweaks window         compare [A | B]   compare keys / .reg      perm   permissions
+  remote [pc]   remote registry       disconnect
 
 SEARCH
   Keys, value names, data; match case, whole string, wildcards (*, ?), binary search, data types,
@@ -64,12 +78,13 @@ CLEANUP
 SETTINGS (optional, RegistryExtreme.ini next to the plugin, see RegistryExtreme.ini.example)
   Language=auto|uk|ru|en   Theme=auto|light|dark   View=0|32|64   BackupDeleted=1|0
   ShowRegeditEntry=1|0     SnapshotIgnore=<key>;<key>
-  SnapshotDir=<folder>     where snapshots, Undo and Cleaner backups are kept (default: %USERPROFILE%\Snaps)
+  SnapshotDir=<folder>     where snapshots, Undo, Cleaner and Tweaks backups are kept (default: %USERPROFILE%\Snaps)
 
 LIMITS
   HKLM changes need administrator rights. Names longer than 259 characters are cut. Snapshots do not
-  store key permissions or timestamps; values larger than 2 MB are recorded by size only. No remote
-  registry and no permissions editor (use regedit through the "Open in regedit" row).
+  store key permissions or timestamps; values larger than 2 MB are recorded by size only. Snapshots,
+  cleanup and the whole-registry search work on the local registry only. The remote registry needs the
+  Remote Registry service and an administrator account on the other computer.
 
 Freeware, see LICENSE.txt. Source code is not published.
 Home page, screenshots, changelog: https://github.com/sergiokapone/tc-registryextreme

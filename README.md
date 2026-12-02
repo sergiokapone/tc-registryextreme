@@ -8,9 +8,10 @@
 - **Snapshots, compare, roll back.** A compressed snapshot of the areas you pick (noisy keys skipped), a list of what was added, removed or changed, and a rollback of just the rows you select.
 - **Cleanup** that only lists references to files that are **definitely gone** (leftover uninstall entries, App Paths, autorun entries, MUICache, SharedDLLs); you choose what to delete.
 - **Bookmarks**, **`.reg` import** (F5 of a `.reg` file into the plugin), **export of a key** to one `.reg` file, a row **Open in regedit** in every key.
-- Windows and messages in **English, Ukrainian and Russian** (follow Total Commander), light and dark theme, 32-bit and 64-bit, only system DLLs, no installer, no driver, no network.
+- **Repair and tuning tools (1.1).** Load the registry hives of another Windows (offline repair), **Autoruns** with signature check, a **permissions** dialog, a catalogue of reversible **tweaks**, **compare two keys / `.reg` files** with a live **watch**, and the **registry of another computer**. See [Repair and tuning tools](#repair-and-tuning-tools).
+- Windows and messages in **English, Ukrainian and Russian** (follow Total Commander), light and dark theme, 32-bit and 64-bit, only system DLLs, no installer, no driver, no network (except the remote registry you ask for).
 
-Freeware. Version **1.0**. [Download](https://github.com/sergiokapone/tc-registryextreme/releases/latest)
+Freeware. Version **1.1**. [Download](https://github.com/sergiokapone/tc-registryextreme/releases/latest)
 
 [![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — RegistryExtreme is free; if it is useful to you, a small donation helps to keep it going.
 
@@ -27,6 +28,7 @@ Freeware. Version **1.0**. [Download](https://github.com/sergiokapone/tc-registr
 - [Snapshots: compare and roll back](#snapshots-compare-and-roll-back)
 - [Cleanup](#cleanup)
 - [Bookmarks, import and export](#bookmarks-import-and-export)
+- [Repair and tuning tools](#repair-and-tuning-tools)
 - [Commands and keys](#commands-and-keys)
 - [Settings](#settings)
 - [Safety and privacy](#safety-and-privacy)
@@ -39,7 +41,7 @@ Freeware. Version **1.0**. [Download](https://github.com/sergiokapone/tc-registr
 
 ## Installation
 
-1. Download `RegistryExtreme-1.0.zip` from the [releases page](https://github.com/sergiokapone/tc-registryextreme/releases/latest).
+1. Download `RegistryExtreme-1.1.zip` from the [releases page](https://github.com/sergiokapone/tc-registryextreme/releases/latest).
 2. Open the zip in Total Commander (Enter on it) and confirm the installation. Total Commander copies the plugin to its `plugins\wfx\RegistryExtreme` folder and registers it.
 3. Open **Network Neighborhood** (the "Network" button of the drive bar, or type `\\\` in the command line) and enter **RegistryExtreme**. Or type `cd \\\RegistryExtreme\` in the command line, or put that command on a button.
 
@@ -70,9 +72,10 @@ For your own column sets the content fields are `type`, `value` and `path` (`[=<
 |---|---|
 | ` -Add Value- ` | a new value in this key |
 | ` -Open in regedit- ` | opens regedit at this key |
+| ` -Permissions- ` | the Windows permissions / owner dialog for this key |
 | ` -Search- ` | the search window, starting at this key |
 
-In the root there is also ` -Cleanup- `, the folders `★ Bookmarks` and `◆ Snapshots`.
+In the root there are also ` -Cleanup- `, ` -Autoruns- `, ` -Tweaks- `, ` -Compare keys- `, ` -Load hive- `, ` -Connect remote- `, the folders `★ Bookmarks` and `◆ Snapshots`, and one more pair of hives for every computer you connect to.
 
 Characters that cannot stand in a file name (`\ / : * ? " < > |`) are shown as look-alike Unicode characters in key and value names and are converted back when you open or copy the item. Names longer than 259 characters are cut (a limit of the plugin interface).
 
@@ -181,6 +184,52 @@ Nothing is selected for you. Select the rows (Ctrl+A or **Select all**), press *
 - **Export.** The command `export` saves the key you are in, with all subkeys, as one `.reg` file (a Save dialog opens). F3 / F5 on a single value gives a `.reg` fragment.
 - **Jump from outside.** To open a key from a script or a button, start Total Commander with `TOTALCMD64.EXE /O /S /L="\\\RegistryExtreme\HKEY_CURRENT_USER\Software"`. The `goto` command in the command line takes a path as regedit shows it (`Computer\HKLM\…`, `HKCU\…`, with quotes or without).
 
+## Repair and tuning tools
+
+Added in 1.1; they are meant for repairing a system and for tuning one. Rows in the root of the plugin; every window follows the language and the theme of Total Commander.
+
+### Offline hives (` -Load hive- `)
+
+Repairing a Windows that does not start, or reading another disk, an old `Windows.old` or a mounted virtual disk: pick a hive file (`SYSTEM`, `SOFTWARE`, `SAM`, `SECURITY`, `DEFAULT`, `NTUSER.DAT`, `UsrClass.dat`) and the plugin loads it with `RegLoadKey` as `HKEY_LOCAL_MACHINE\RE_<drive>_<name>`. If the file sits in a `…\Windows\System32\config` folder you are asked whether to load **all** hives of that Windows together with the `NTUSER.DAT` of every user. Then browse, edit, search, compare and take snapshots as usual.
+
+- Needs administrator rights (backup and restore privileges); the plugin says so if they are missing.
+- Hives of the running Windows are in use and cannot be loaded.
+- Unload with the ` -Unload hive- ` row at the root of a loaded hive, or `quote unload all`. Until unloaded, a hive stays loaded until Windows restarts.
+- Command: `load [file or folder]`, `unload [all]`.
+
+### Autoruns (` -Autoruns- `)
+
+Everything that starts with Windows in one list: `Run`, `RunOnce`, `Policies\Explorer\Run` (current user, all users, 32-bit), `Winlogon` (Shell, Userinit …), `AppInit_DLLs`, **Image File Execution Options** debuggers, **services and drivers** that start automatically, **context-menu handlers**, **Active Setup**, the **Startup folders** and **logon / boot tasks** of the Task Scheduler.
+
+Each entry shows the command, whether the file exists, whether it carries a valid **signature** (embedded or catalog) and the company from its version resource. Signed Microsoft entries are hidden by default, which leaves the interesting ones; a second filter shows only problems (a missing file or no signature). Missing files are red, unsigned ones amber.
+
+- **Go to key** (or a double click) opens the key in Total Commander (the Startup folder or the task in Explorer).
+- **Disable / enable** a `Run` entry the way Task Manager does (the `StartupApproved` key), without deleting it.
+- **Delete selected** for `Run`, `RunOnce`, `Policies\Run`, Active Setup, context-menu handlers and Startup-folder files, after a `.reg` backup (files are moved to the backup folder). Services, Winlogon, AppInit, IFEO and tasks cannot be deleted here, because that can break Windows.
+- Command: `auto`.
+
+### Permissions (` -Permissions- `)
+
+The standard Windows dialog (the one regedit has): permissions, **Advanced**, **owner**, inheritance to subkeys. Applied with `SetNamedSecurityInfo`, so inheritance is propagated. A key owned by `TrustedInstaller` can be taken over when Total Commander runs as administrator. Command: `perm`.
+
+### Tweaks (` -Tweaks- `)
+
+![Tweaks](screenshots/12-tweaks.png)
+
+A catalogue of well-known, reversible settings (Explorer, taskbar and Start, privacy, system): file extensions and hidden files, the classic context menu of Windows 11, taskbar search box, Task View button, ads in Start, Widgets and Copilot policies, telemetry, error reporting, Game DVR, OneDrive, long paths, NumLock, Sticky Keys prompt, dark mode for apps, the lock screen. The list shows whether each tweak is applied now (green); **Apply** and **Revert** work on the selected ones. Before every change the previous state of all touched values is saved to `Snapshots\Tweaks\*.reg` (double-click it to put things back). Some changes need an Explorer restart or a sign-out. Command: `tweaks`.
+
+### Compare keys and `.reg` files, watch (` -Compare keys- `)
+
+![Compare keys](screenshots/13-compare-keys.png)
+
+Two boxes, **A** and **B**: each is a key (regedit style: `HKCU\Software\X`, `Computer\HKEY_LOCAL_MACHINE\…`) or the path of a `.reg` file. The result is the same list as in the snapshot compare window (added, removed, changed, with the old and new data), filterable and exportable to `.reg`. Two keys are compared relative to each other, so `HKCU\Software\A` against `HKCU\Software\B` shows only what differs inside them. A `.reg` file is read by the plugin itself (strings, DWORD, binary, expand and multi-strings). Command: `compare [A | B]`.
+
+**Watch** turns the window into a live monitor: it remembers the state of key A, follows the key and its subkeys with `RegNotifyChangeKeyValue`, and after every change shows what was added, removed or changed since the start. Good for finding out what a setting, a program or an installer really writes. Press **Stop watching** to end it.
+
+### Remote registry (` -Connect remote- `)
+
+Asks for a computer name or IP address and adds `HKEY_LOCAL_MACHINE@NAME` and `HKEY_USERS@NAME` to the root. Browsing, editing, export and the key search work there. It needs the **Remote Registry** service on that computer (it is off by default in current Windows), an administrator account there and RPC through the firewall. ` -Disconnect- ` at the root of such a hive closes the connection. The whole-registry search and the snapshots cover the local registry only. Command: `remote [computer]`, `disconnect`.
+
 ## Commands and keys
 
 Type these in Total Commander's command line while the plugin panel is active (an unknown command shows this list):
@@ -195,7 +244,13 @@ Type these in Total Commander's command line while the plugin panel is active (a
 | `new` | a new value in the current key |
 | `export` | exports the current key to a `.reg` file |
 | `regedit` | opens regedit at the current key |
-| `copypath` | copies the registry path of the current key to the clipboard |
+| `copypath [ps \| reg]` | copies the registry path of the current key to the clipboard (regedit style; `ps` = `Registry::HKEY_…`, `reg` = `HKEY_…` for `reg.exe`) |
+| `load [file or folder]`, `unload [all]` | loads / unloads an offline hive |
+| `auto` | the Autoruns window |
+| `tweaks` | the Tweaks window |
+| `compare [A \| B]` | compares two keys or `.reg` files; with no arguments opens the window |
+| `perm` | the permissions dialog of the current key |
+| `remote [computer]`, `disconnect` | connects to / disconnects from another computer |
 
 In the search, compare and cleanup windows: **Esc** closes, **Ctrl+A** selects all rows, **Enter** or a **double click** goes to the key, **Del** removes a row from the search list.
 
@@ -219,7 +274,7 @@ The settings are optional and live in `RegistryExtreme.ini` next to the plugin (
 
 - **Backups first.** Delete (F8) → `Deleted\*.reg`; rollback → `Snapshots\Undo\*.reg`; cleanup → `Snapshots\Cleaner\*.reg`. They are ordinary `.reg` files: double-click to restore.
 - **Nothing is changed without your action.** The plugin only reads until you edit, delete, roll back, clean or import; the cleanup never selects anything for you; a hive is never deleted.
-- **No network, no driver, no telemetry.** It talks only to the Windows registry API and `reg.exe` (for `.reg` import) and starts regedit when you ask.
+- **No driver, no telemetry; network only if you connect to a remote registry.** It talks only to the Windows registry API and `reg.exe` (for `.reg` import) and starts regedit when you ask.
 - **Snapshots contain your registry data** (program settings, paths, possibly user names and keys). Treat the `.resnap` files like a copy of the registry before you share them.
 - Editing the registry can make a system or a program stop working. Take a snapshot of what you are about to change.
 
@@ -229,11 +284,22 @@ The settings are optional and live in `RegistryExtreme.ini` next to the plugin (
 - Registry names longer than 259 characters are cut in the file list; such items cannot be reached.
 - Snapshots store keys, values, types and data, **not** key permissions, key class or timestamps; a rollback restores values but not security descriptors. A value larger than 2 MB is recorded by its size only and cannot be restored from the snapshot.
 - `HKEY_LOCAL_MACHINE\SYSTEM` changes all the time by itself; a snapshot of it is mostly useful right before and after a driver or service install.
-- No remote registry and no permissions editor: use regedit (the **Open in regedit** row opens it at the key).
+- The remote registry needs the Remote Registry service and an administrator account on the other computer; snapshots, cleanup and the whole-registry search work on the local registry only. The remote part was tested only up to the connection error, not against a real second computer.
+- The Autoruns list reads scheduled tasks from `System32\Tasks`; some of them are readable only with administrator rights.
 - Total Commander's own search (Alt+F7) walks the registry like a disk and matches names only; use the plugin's search window, which also looks into the data.
 - Developed on Windows 10 with Total Commander 11.58 (64-bit); the 32-bit build is built from the same source.
 
 ## Changelog
+
+### 1.1 (2026-12-02)
+
+- **Offline hives:** load hive files of another Windows (or all of them at once) under `HKEY_LOCAL_MACHINE\RE_…`, unload.
+- **Autoruns:** one list of everything that starts with Windows, with file check, signature and company; disable / enable `Run` entries, safe delete.
+- **Permissions:** the Windows permissions / owner dialog for a key.
+- **Tweaks:** a catalogue of reversible settings with a `.reg` backup before every change.
+- **Compare keys / `.reg` files** and **Watch** (live changes of a key).
+- **Remote registry** of another computer.
+- `copypath ps` and `copypath reg`. The ` -Add Value- ` row is no longer shown directly under a hive (values cannot be added there). New ini setting `SnapshotDir` (default `%USERPROFILE%\Snaps`).
 
 ### 1.0 (2026-12-02)
 
