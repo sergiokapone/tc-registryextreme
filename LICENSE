@@ -1,0 +1,36 @@
+RegistryExtreme - Freeware License
+
+Copyright (c) 2026 sergiokapone. All rights reserved.
+
+RegistryExtreme (the files RegistryExtreme.wfx and RegistryExtreme.wfx64, their
+documentation and the example settings file) is FREEWARE. The source code is not
+published.
+
+You MAY:
+  - use RegistryExtreme free of charge, for private, educational and commercial
+    purposes, on any number of computers;
+  - copy and distribute the original, unmodified archive (RegistryExtreme-x.y.zip)
+    free of charge, provided that this license file stays in it. Putting it on
+    software archives, mirrors and plugin collections is welcome.
+
+You MAY NOT:
+  - sell RegistryExtreme or charge for its distribution (a reasonable media or
+    download fee of a software archive is fine);
+  - modify, decompile, disassemble, reverse engineer or otherwise try to extract the
+    source code of RegistryExtreme, or remove or change its copyright notices;
+  - present RegistryExtreme as your own work.
+
+NO WARRANTY. RegistryExtreme is provided "AS IS", without warranty of any kind,
+express or implied, including but not limited to merchantability, fitness for a
+particular purpose and non-infringement. Changing the Windows registry can make a
+system or a program stop working. The author is not liable for any damage or loss of
+data arising from the use of, or the inability to use, RegistryExtreme. You use it at
+your own risk.
+
+RegistryExtreme is an independent work written from scratch. It is inspired by the
+classic "Registry" plugin for Total Commander, shares no code with it and is not
+affiliated with it. Windows and Total Commander are trademarks of their owners.
+
+The author keeps all rights not expressly granted here.
+
+Bugs and questions: https://github.com/sergiokapone/tc-registryextreme

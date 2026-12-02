@@ -1,0 +1,264 @@
+# RegistryExtreme — the Windows registry in Total Commander
+
+**RegistryExtreme** is a file system plugin (WFX) for [Total Commander](https://www.ghisler.com/) that shows the Windows registry as a virtual folder: **keys are folders, values are files**. You browse it with the same keys as any other panel, edit values in a small window that follows Total Commander's language and **dark theme**, search the whole registry, and — beyond what a registry browser usually does — take **snapshots**, **compare** them with the registry now and **roll back** the changes you choose, and **clean** the leftovers of programs that are gone, always with a backup first.
+
+- **Browse and edit.** Hives, keys and values with their own icons per value type, columns *Type, Size, Date, Value*, 32-bit and 64-bit views. Enter on a value opens an edit window for strings, multi-strings, DWORD / QWORD (Hex / Dec) and binary data. New values, new keys, rename, copy, move and delete work with the usual Total Commander keys.
+- **Nothing is lost.** Everything you delete is first saved as a `.reg` file; a rollback writes an undo `.reg`; a cleanup writes a backup `.reg`.
+- **Search** in a window of its own: key names, value names and data, match case, whole string, wildcards, binary search, data types, size, time of the last write, the whole registry or one key; double click goes to the key.
+- **Snapshots, compare, roll back.** A compressed snapshot of the areas you pick (noisy keys skipped), a list of what was added, removed or changed, and a rollback of just the rows you select.
+- **Cleanup** that only lists references to files that are **definitely gone** (leftover uninstall entries, App Paths, autorun entries, MUICache, SharedDLLs); you choose what to delete.
+- **Bookmarks**, **`.reg` import** (F5 of a `.reg` file into the plugin), **export of a key** to one `.reg` file, a row **Open in regedit** in every key.
+- Windows and messages in **English, Ukrainian and Russian** (follow Total Commander), light and dark theme, 32-bit and 64-bit, only system DLLs, no installer, no driver, no network.
+
+Freeware. Version **1.0**. [Download](https://github.com/sergiokapone/tc-registryextreme/releases/latest)
+
+[![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — RegistryExtreme is free; if it is useful to you, a small donation helps to keep it going.
+
+![Compare a snapshot with the registry now and roll back the chosen changes](screenshots/8-compare.png)
+
+---
+
+## Contents
+
+- [Installation](#installation)
+- [What you see](#what-you-see)
+- [Editing values](#editing-values)
+- [Search](#search)
+- [Snapshots: compare and roll back](#snapshots-compare-and-roll-back)
+- [Cleanup](#cleanup)
+- [Bookmarks, import and export](#bookmarks-import-and-export)
+- [Commands and keys](#commands-and-keys)
+- [Settings](#settings)
+- [Safety and privacy](#safety-and-privacy)
+- [Limits](#limits)
+- [Changelog](#changelog)
+- [License](#license)
+- [Support](#support)
+
+---
+
+## Installation
+
+1. Download `RegistryExtreme-1.0.zip` from the [releases page](https://github.com/sergiokapone/tc-registryextreme/releases/latest).
+2. Open the zip in Total Commander (Enter on it) and confirm the installation. Total Commander copies the plugin to its `plugins\wfx\RegistryExtreme` folder and registers it.
+3. Open **Network Neighborhood** (the "Network" button of the drive bar, or type `\\\` in the command line) and enter **RegistryExtreme**. Or type `cd \\\RegistryExtreme\` in the command line, or put that command on a button.
+
+Manual installation: copy `RegistryExtreme.wfx` and `RegistryExtreme.wfx64` into one folder and add it under *Configuration › Options › Plugins › File system plugins (.WFX) › Add*.
+
+The plugin keeps a few files **next to itself** (bookmarks, snapshots, backups of deleted keys, settings), so its folder must be writable; in a portable Total Commander that is the normal case.
+
+**Requirements:** Total Commander (developed with 11.58, 64-bit; the 32-bit build is included), Windows 7 or later (developed on Windows 10). Snapshots use the Windows Compression API (`cabinet.dll`, Windows 8 and later). Changing keys under `HKEY_LOCAL_MACHINE` needs Total Commander to run as administrator, like regedit.
+
+## What you see
+
+The root shows the five hives. Inside a key, keys are folders and values are files named like the value; the unnamed value is called **(Default)** in the language of Total Commander. Every file has an icon for its type:
+
+![The icons of RegistryExtreme](screenshots/11-icons.png)
+
+| Column | Contents |
+|---|---|
+| **Type** | the value type: `REG_SZ`, `REG_DWORD`, … |
+| **Size** | the size of the value data in bytes |
+| **Date** | the time the key was last written (registry values have no time of their own, so a value shows the time of its key) |
+| **Value** | the data as text: strings as they are, numbers as `0x0000000c (12)`, multi-strings joined with `|`, binary data as hex bytes |
+
+For your own column sets the content fields are `type`, `value` and `path` (`[=<fs>.type]`, …). The default column view is set by the plugin; choose *Custom columns* in the panel to use it.
+
+**Service rows** in every key (they sort together near the top of the file list; the regedit row can be hidden, see [Settings](#settings)):
+
+| Row | Enter does |
+|---|---|
+| ` -Add Value- ` | a new value in this key |
+| ` -Open in regedit- ` | opens regedit at this key |
+| ` -Search- ` | the search window, starting at this key |
+
+In the root there is also ` -Cleanup- `, the folders `★ Bookmarks` and `◆ Snapshots`.
+
+Characters that cannot stand in a file name (`\ / : * ? " < > |`) are shown as look-alike Unicode characters in key and value names and are converted back when you open or copy the item. Names longer than 259 characters are cut (a limit of the plugin interface).
+
+**32-bit and 64-bit views.** The 64-bit plugin sees the native registry; `View=32` in the ini shows the 32-bit view (`Wow6432Node`) and `View=64` forces the 64-bit one.
+
+## Editing values
+
+Enter (or a double click) on a value opens the edit window; it has the type in its title, the name (read-only), the value, **Open in regedit**, **OK** and **Cancel**.
+
+![A string value](screenshots/1-edit-string.png)
+
+| Type | How it is edited |
+|---|---|
+| `REG_SZ`, `REG_EXPAND_SZ` | one line |
+| `REG_MULTI_SZ` | one string per line; empty lines are dropped |
+| `REG_DWORD`, `REG_QWORD` | a number; the **Hex / Dec** button switches the notation and converts what you typed; `0x` is accepted in any notation; a number too large for a DWORD is refused |
+| `REG_BINARY` and the others | hex bytes, 16 per line (`0a ff 10 …`); anything else is refused and the value is not changed |
+
+![A DWORD value with the Hex / Dec switch](screenshots/2-edit-dword.png)
+
+![A multi-string value](screenshots/3-edit-multi.png)
+
+![A binary value](screenshots/4-edit-binary.png)
+
+If writing is not allowed (for example under `HKEY_LOCAL_MACHINE` without administrator rights), the window says why and offers **Open in regedit**. After a change the panel refreshes itself.
+
+**New value:** Enter on ` -Add Value- ` (or the command `new`). First the name and the type, then the same edit window for the data; if you cancel there, nothing is created.
+
+![The new value window](screenshots/5-new-value.png)
+
+**The usual keys:**
+
+| Key | Does |
+|---|---|
+| F3 | shows a value as a `.reg` fragment |
+| F5 | copies values and whole keys (also to another key of the plugin); copying a value out of the plugin writes a `.reg` fragment |
+| F6 | renames or moves values and keys |
+| F7 | creates a key |
+| F8 | deletes values and keys; a `.reg` copy goes to the `Deleted` folder first |
+| Alt+Enter | opens the current key in regedit |
+
+A hive itself is never deleted.
+
+## Search
+
+Enter on ` -Search- ` (or the command `find` / `find text`) opens the search window. It runs on its own thread, so Total Commander stays usable, and it can search while you work.
+
+![The search window](screenshots/6-search.png)
+
+- **What:** keys, value names, data (strings, multi-strings, numbers as decimal and hex, binary data as hex bytes).
+- **How:** match case, whole string, wildcards `*` and `?`, **binary search** (enter hex bytes, matches inside any value).
+- **Where:** the whole registry (`HKEY_CLASSES_ROOT` is skipped there because it is a merge of two other branches) or one key, with or without subkeys. The key field accepts a path pasted from regedit.
+- **Filters:** data types (REG_SZ, REG_DWORD, …), size (`=`, `<`, `>`, `<=`, `>=`, `≠`), time of the last write of the key (from / to, `YYYY-MM-DD HH:MM`).
+- **Results:** Key, Name, Type, Value. **Double click** or Enter goes to the key in Total Commander, **Ctrl + double click** edits the value, the context menu has *Go to the key, Edit, Open in regedit, Copy path, Copy value, Remove from the list*.
+- Up to 20 000 results; **Stop** ends a long search at once.
+
+## Snapshots: compare and roll back
+
+The folder **◆ Snapshots** in the root holds your snapshots as files; ` -New snapshot- ` creates one (or use `snap` in the command line, which offers the key you are in).
+
+![A new snapshot](screenshots/7-new-snapshot.png)
+
+A snapshot stores **keys, values, their types and data** for the areas you choose: `HKEY_CURRENT_USER`, `HKEY_LOCAL_MACHINE\SOFTWARE`, `HKEY_LOCAL_MACHINE\SYSTEM`, `HKEY_USERS` or the current key. Keys that change all the time on their own (recent documents, UserAssist, MRU lists, shell bags, caches, device enumeration, …) are **skipped** by default; add your own in the ini (`SnapshotIgnore`). The whole `HKEY_CURRENT_USER` is about 35 000 entries, read in a fraction of a second and stored in about a megabyte (compressed `.resnap` files).
+
+Enter on a snapshot opens the **compare window**: the snapshot against the registry now, or against another snapshot (the *Compare with* list).
+
+![Compare and roll back](screenshots/8-compare.png)
+
+- Rows are **Added** (green), **Removed** (red) and **Changed** (amber), with *Before* and *After*; a filter box and the three check boxes narrow the list.
+- Double click goes to the key in Total Commander. **Save selected to .reg** writes the new state of the chosen rows, which is handy to see (or repeat) what an installer did.
+- **Roll back selected** (available when you compare with the registry now) makes the registry equal to the snapshot for the rows you selected: what was removed is created again, changed values get their old data back, what appeared is deleted. It asks first:
+
+  ![The question before a rollback](screenshots/9-rollback-confirm.png)
+
+  and before touching anything it writes an **undo file** (`Snapshots\Undo\undo-<time>.reg`); double-click it to put the registry back as it was a moment ago.
+- A typical use: snapshot, install a program, compare, look at what it did, roll back what you do not want.
+
+The light theme looks like this:
+
+![The compare window in the light theme](screenshots/8-compare-light.png)
+
+`.resnap` files can be copied in and out of the folder with F5 (for example to keep a snapshot of a clean system).
+
+## Cleanup
+
+Enter on ` -Cleanup- ` in the root (or the command `clean`) opens the cleanup window. It is deliberately **conservative**: it lists only references to files that are **definitely gone**, and it never "optimizes" or "repairs" anything else.
+
+![The cleanup window](screenshots/10-cleanup.png)
+
+| Category | What is listed |
+|---|---|
+| **Programs (Uninstall)** | uninstall entries whose uninstaller, icon and install folder are all missing (Windows Installer entries are left alone) |
+| **App Paths** | registered program paths that point to a missing file |
+| **Startup (Run)** | `Run`, `RunOnce` entries (current user, all users, 32-bit) of missing programs |
+| **MUICache** | cached names of programs that no longer exist |
+| **SharedDLLs** | counters of DLLs that no longer exist |
+
+A reference counts as dead only if it is an **absolute path on a fixed drive that is present** and the file is really not there. Network and removable drives that are not connected, relative commands such as `notepad.exe`, and files that you simply have no access to are never listed.
+
+Nothing is selected for you. Select the rows (Ctrl+A or **Select all**), press **Delete selected**, confirm; the chosen entries are first written to `Snapshots\Cleaner\clean-<time>.reg` — double-click that file to restore them. A double click on a row goes to the key.
+
+## Bookmarks, import and export
+
+- **Bookmarks.** The folder `★ Bookmarks` in the root. `bm` (or `bm name`) in the command line bookmarks the key you are in; F7 in the folder and a registry path (as copied from regedit) adds that path; Enter goes to the key; F8 deletes, F6 renames. They are stored in `Bookmarks.ini` next to the plugin (Unicode).
+- **Import.** F5 of a `.reg` file into the plugin asks for a confirmation and imports it with `reg.exe` (the 32-bit or 64-bit view as set by `View=`). Keys under `HKEY_LOCAL_MACHINE` need administrator rights.
+- **Export.** The command `export` saves the key you are in, with all subkeys, as one `.reg` file (a Save dialog opens). F3 / F5 on a single value gives a `.reg` fragment.
+- **Jump from outside.** To open a key from a script or a button, start Total Commander with `TOTALCMD64.EXE /O /S /L="\\\RegistryExtreme\HKEY_CURRENT_USER\Software"`. The `goto` command in the command line takes a path as regedit shows it (`Computer\HKLM\…`, `HKCU\…`, with quotes or without).
+
+## Commands and keys
+
+Type these in Total Commander's command line while the plugin panel is active (an unknown command shows this list):
+
+| Command | Does |
+|---|---|
+| `goto <path>` | goes to a key; accepts regedit paths (`Computer\HKEY_LOCAL_MACHINE\…`, `HKLM\…`, quotes); a value path goes to its key |
+| `find [text]` | the search window, from the current key |
+| `snap` | a new snapshot (of the current key if you are in one) |
+| `clean` | the cleanup window |
+| `bm [name]` | bookmarks the current key |
+| `new` | a new value in the current key |
+| `export` | exports the current key to a `.reg` file |
+| `regedit` | opens regedit at the current key |
+| `copypath` | copies the registry path of the current key to the clipboard |
+
+In the search, compare and cleanup windows: **Esc** closes, **Ctrl+A** selects all rows, **Enter** or a **double click** goes to the key, **Del** removes a row from the search list.
+
+## Settings
+
+The settings are optional and live in `RegistryExtreme.ini` next to the plugin (see `RegistryExtreme.ini.example`; the plugin never writes it).
+
+| Key | Meaning |
+|---|---|
+| `Language` | `auto` (follow Total Commander, default), `uk`, `ru`, `en` |
+| `Theme` | `auto` (follow Total Commander's *DarkMode*, default), `light`, `dark` |
+| `View` | `0` native (default), `32` the 32-bit view, `64` the 64-bit view |
+| `BackupDeleted` | `1` (default): save deleted keys and values as `.reg` in `Deleted\` first; `0` off |
+| `ShowRegeditEntry` | `1` (default): the ` -Open in regedit- ` row in every key; `0` hides it |
+| `SnapshotIgnore` | extra keys that snapshots skip, full paths separated by `;` |
+
+**Files the plugin creates next to itself:** `Bookmarks.ini`, `Snapshots\` (`*.resnap`, with `Undo\` and `Cleaner\`), `Deleted\`.
+
+## Safety and privacy
+
+- **Backups first.** Delete (F8) → `Deleted\*.reg`; rollback → `Snapshots\Undo\*.reg`; cleanup → `Snapshots\Cleaner\*.reg`. They are ordinary `.reg` files: double-click to restore.
+- **Nothing is changed without your action.** The plugin only reads until you edit, delete, roll back, clean or import; the cleanup never selects anything for you; a hive is never deleted.
+- **No network, no driver, no telemetry.** It talks only to the Windows registry API and `reg.exe` (for `.reg` import) and starts regedit when you ask.
+- **Snapshots contain your registry data** (program settings, paths, possibly user names and keys). Treat the `.resnap` files like a copy of the registry before you share them.
+- Editing the registry can make a system or a program stop working. Take a snapshot of what you are about to change.
+
+## Limits
+
+- Changing `HKEY_LOCAL_MACHINE` needs administrator rights (run Total Commander as administrator); the plugin reports what failed.
+- Registry names longer than 259 characters are cut in the file list; such items cannot be reached.
+- Snapshots store keys, values, types and data, **not** key permissions, key class or timestamps; a rollback restores values but not security descriptors. A value larger than 2 MB is recorded by its size only and cannot be restored from the snapshot.
+- `HKEY_LOCAL_MACHINE\SYSTEM` changes all the time by itself; a snapshot of it is mostly useful right before and after a driver or service install.
+- No remote registry and no permissions editor: use regedit (the **Open in regedit** row opens it at the key).
+- Total Commander's own search (Alt+F7) walks the registry like a disk and matches names only; use the plugin's search window, which also looks into the data.
+- Developed on Windows 10 with Total Commander 11.58 (64-bit); the 32-bit build is built from the same source.
+
+## Changelog
+
+### 1.0 (2026-12-02)
+
+First public release.
+
+- Registry as a virtual folder (keys = folders, values = files) with columns, own icons per type and 32 / 64-bit views.
+- Edit window for strings, multi-strings, DWORD / QWORD and binary data; new values, new keys, delete, rename, copy and move; `.reg` fragments and key export; `.reg` import.
+- Search window with names, data, binary, wildcards, data types, size and time filters.
+- Snapshots, compare (with the registry now or another snapshot) and rollback with an undo file.
+- Conservative cleanup of dead references (Uninstall, App Paths, Run, MUICache, SharedDLLs).
+- Bookmarks, the **Open in regedit** row, a `goto` command that understands regedit paths.
+- English, Ukrainian and Russian; light and dark theme; backups before every deletion.
+
+## License
+
+RegistryExtreme is **freeware**: free for private, educational and commercial use; you may copy and distribute the original, unmodified archive. The source code is not published. See [LICENSE](LICENSE).
+
+RegistryExtreme is an independent work, written from scratch. It was inspired by the classic *Registry* plugin for Total Commander, shares no code with it and is not affiliated with it.
+
+Bugs and questions: [open an issue](https://github.com/sergiokapone/tc-registryextreme/issues) here.
+
+## Support
+
+RegistryExtreme is free and has no ads or paid version. If it saves you time, you can support its development:
+
+- **[monobank jar](https://send.monobank.ua/jar/7EiyaxfeWZ)** (cards of any bank, Apple Pay / Google Pay),
+- or the **Sponsor** button at the top of this repository.
+
+A star on GitHub and a word on the Total Commander forum help too. Thank you!

@@ -1,0 +1,14 @@
+; RegistryExtreme.ini - put next to RegistryExtreme.wfx64 (all keys are optional; the defaults are shown)
+[RegistryExtreme]
+; auto = follow Total Commander's language; or uk / ru / en
+Language=auto
+; registry view: 0 = native for the plugin bitness, 32 = 32-bit view (Wow6432Node), 64 = 64-bit view
+View=0
+; light / dark / auto (follow Total Commander's DarkMode)
+Theme=auto
+; before deleting a key or a value, save it as a .reg file in <plugin folder>\Deleted (1 = yes)
+BackupDeleted=1
+; snapshots: extra keys to skip (";"-separated full paths, added to the built-in list of noisy keys)
+;SnapshotIgnore=HKEY_CURRENT_USER\Software\SomeApp\Cache;HKEY_LOCAL_MACHINE\SOFTWARE\Other\Log
+; the " -Open in regedit- " row in every key (1 = show, 0 = hide)
+ShowRegeditEntry=1
