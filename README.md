@@ -11,7 +11,7 @@
 - **Repair and tuning tools (1.1).** Load the registry hives of another Windows (offline repair), **Autoruns** with signature check, a **permissions** dialog, a catalogue of reversible **tweaks**, **compare two keys / `.reg` files** with a live **watch**, and the **registry of another computer**. See [Repair and tuning tools](#repair-and-tuning-tools).
 - Windows and messages in **English, Ukrainian and Russian** (follow Total Commander), light and dark theme, 32-bit and 64-bit, only system DLLs, no installer, no driver, no network (except the remote registry you ask for).
 
-Freeware. Version **1.2**. [Download](https://github.com/sergiokapone/tc-registryextreme/releases/latest)
+Freeware. Version **1.2.1**. [Download](https://github.com/sergiokapone/tc-registryextreme/releases/latest)
 
 [![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — RegistryExtreme is free; if it is useful to you, a small donation helps to keep it going.
 
@@ -41,7 +41,7 @@ Freeware. Version **1.2**. [Download](https://github.com/sergiokapone/tc-registr
 
 ## Installation
 
-1. Download `RegistryExtreme-1.2.zip` from the [releases page](https://github.com/sergiokapone/tc-registryextreme/releases/latest).
+1. Download `RegistryExtreme-1.2.1.zip` from the [releases page](https://github.com/sergiokapone/tc-registryextreme/releases/latest).
 2. Open the zip in Total Commander (Enter on it) and confirm the installation. Total Commander copies the plugin to its `plugins\wfx\RegistryExtreme` folder and registers it.
 3. Open **Network Neighborhood** (the "Network" button of the drive bar, or type `\\\` in the command line) and enter **RegistryExtreme**. Or type `cd \\\RegistryExtreme\` in the command line, or put that command on a button.
 
@@ -66,7 +66,7 @@ The root shows the five hives. Inside a key, keys are folders and values are fil
 
 For your own column sets the content fields are `type`, `value` and `path` (`[=<fs>.type]`, …). The default column view is set by the plugin; choose *Custom columns* in the panel to use it.
 
-**Service rows** in every key (they sort together near the top of the file list; the regedit row can be hidden, see [Settings](#settings)):
+**Service rows** in every key (they sort after the keys and values; the regedit row can be hidden, see [Settings](#settings)):
 
 | Row | Enter does |
 |---|---|
@@ -75,7 +75,7 @@ For your own column sets the content fields are `type`, `value` and `path` (`[=<
 | ` -Permissions- ` | the Windows permissions / owner dialog for this key |
 | ` -Search- ` | the search window, starting at this key |
 
-In the root there are also ` -Cleanup- `, ` -Autoruns- `, ` -Tweaks- `, ` -Compare keys- `, ` -Load hive- `, ` -Connect remote- `, ` ⚙ Settings `, the folders `★ Bookmarks` and `◆ Snapshots`, and one more pair of hives for every computer you connect to.
+In the root there are also `Cleanup`, `Autoruns`, `Tweaks`, `Compare keys`, `Load hive`, `Connect remote`, `Settings`, the folders `Bookmarks` and `Snapshots`, and one more pair of hives for every computer you connect to.
 
 Characters that cannot stand in a file name (`\ / : * ? " < > |`) are shown as look-alike Unicode characters in key and value names and are converted back when you open or copy the item. Names longer than 259 characters are cut (a limit of the plugin interface).
 
@@ -134,7 +134,7 @@ Enter on ` -Search- ` (or the command `find` / `find text`) opens the search win
 
 ## Snapshots: compare and roll back
 
-The folder **◆ Snapshots** in the root holds your snapshots as files; ` -New snapshot- ` creates one (or use `snap` in the command line, which offers the key you are in).
+The folder **Snapshots** in the root holds your snapshots as files; ` -New snapshot- ` creates one (or use `snap` in the command line, which offers the key you are in).
 
 ![A new snapshot](screenshots/7-new-snapshot.png)
 
@@ -161,7 +161,7 @@ The light theme looks like this:
 
 ## Cleanup
 
-Enter on ` -Cleanup- ` in the root (or the command `clean`) opens the cleanup window. It is deliberately **conservative**: it lists only references to files that are **definitely gone**, and it never "optimizes" or "repairs" anything else.
+Enter on `Cleanup` in the root (or the command `clean`) opens the cleanup window. It is deliberately **conservative**: it lists only references to files that are **definitely gone**, and it never "optimizes" or "repairs" anything else.
 
 ![The cleanup window](screenshots/10-cleanup.png)
 
@@ -179,7 +179,7 @@ Nothing is selected for you. Select the rows (Ctrl+A or **Select all**), press *
 
 ## Bookmarks, import and export
 
-- **Bookmarks.** The folder `★ Bookmarks` in the root. `bm` (or `bm name`) in the command line bookmarks the key you are in; F7 in the folder and a registry path (as copied from regedit) adds that path; Enter goes to the key; F8 deletes, F6 renames. They are stored in `Bookmarks.ini` next to the plugin (Unicode).
+- **Bookmarks.** The folder `Bookmarks` in the root. `bm` (or `bm name`) in the command line bookmarks the key you are in; F7 in the folder and a registry path (as copied from regedit) adds that path; Enter goes to the key; F8 deletes, F6 renames. They are stored in `Bookmarks.ini` next to the plugin (Unicode).
 - **Import.** F5 of a `.reg` file into the plugin asks for a confirmation and imports it with `reg.exe` (the 32-bit or 64-bit view as set by `View=`). Keys under `HKEY_LOCAL_MACHINE` need administrator rights.
 - **Export.** The command `export` saves the key you are in, with all subkeys, as one `.reg` file (a Save dialog opens). F3 / F5 on a single value gives a `.reg` fragment.
 - **Jump from outside.** To open a key from a script or a button, start Total Commander with `TOTALCMD64.EXE /O /S /L="\\\RegistryExtreme\HKEY_CURRENT_USER\Software"`. The `goto` command in the command line takes a path as regedit shows it (`Computer\HKLM\…`, `HKCU\…`, with quotes or without).
@@ -188,7 +188,7 @@ Nothing is selected for you. Select the rows (Ctrl+A or **Select all**), press *
 
 Added in 1.1; they are meant for repairing a system and for tuning one. Rows in the root of the plugin; every window follows the language and the theme of Total Commander.
 
-### Offline hives (` -Load hive- `)
+### Offline hives (`Load hive`)
 
 Repairing a Windows that does not start, or reading another disk, an old `Windows.old` or a mounted virtual disk: pick a hive file (`SYSTEM`, `SOFTWARE`, `SAM`, `SECURITY`, `DEFAULT`, `NTUSER.DAT`, `UsrClass.dat`) and the plugin loads it with `RegLoadKey` as `HKEY_LOCAL_MACHINE\RE_<drive>_<name>`. If the file sits in a `…\Windows\System32\config` folder you are asked whether to load **all** hives of that Windows together with the `NTUSER.DAT` of every user. Then browse, edit, search, compare and take snapshots as usual.
 
@@ -197,7 +197,7 @@ Repairing a Windows that does not start, or reading another disk, an old `Window
 - Unload with the ` -Unload hive- ` row at the root of a loaded hive, or `quote unload all`. Until unloaded, a hive stays loaded until Windows restarts.
 - Command: `load [file or folder]`, `unload [all]`.
 
-### Autoruns (` -Autoruns- `)
+### Autoruns (`Autoruns`)
 
 Everything that starts with Windows in one list: `Run`, `RunOnce`, `Policies\Explorer\Run` (current user, all users, 32-bit), `Winlogon` (Shell, Userinit …), `AppInit_DLLs`, **Image File Execution Options** debuggers, **services and drivers** that start automatically, **context-menu handlers**, **Active Setup**, the **Startup folders** and **logon / boot tasks** of the Task Scheduler.
 
@@ -212,13 +212,13 @@ Each entry shows the command, whether the file exists, whether it carries a vali
 
 The standard Windows dialog (the one regedit has): permissions, **Advanced**, **owner**, inheritance to subkeys. Applied with `SetNamedSecurityInfo`, so inheritance is propagated. A key owned by `TrustedInstaller` can be taken over when Total Commander runs as administrator. Command: `perm`.
 
-### Tweaks (` -Tweaks- `)
+### Tweaks (`Tweaks`)
 
 ![Tweaks](screenshots/12-tweaks.png)
 
 A catalogue of well-known, reversible settings (Explorer, taskbar and Start, privacy, system): file extensions and hidden files, the classic context menu of Windows 11, taskbar search box, Task View button, ads in Start, Widgets and Copilot policies, telemetry, error reporting, Game DVR, OneDrive, long paths, NumLock, Sticky Keys prompt, dark mode for apps, the lock screen. The list shows whether each tweak is applied now (green); **Apply** and **Revert** work on the selected ones. Before every change the previous state of all touched values is saved to `Snapshots\Tweaks\*.reg` (double-click it to put things back). Some changes need an Explorer restart or a sign-out. Command: `tweaks`.
 
-### Compare keys and `.reg` files, watch (` -Compare keys- `)
+### Compare keys and `.reg` files, watch (`Compare keys`)
 
 ![Compare keys](screenshots/13-compare-keys.png)
 
@@ -226,7 +226,7 @@ Two boxes, **A** and **B**: each is a key (regedit style: `HKCU\Software\X`, `Co
 
 **Watch** turns the window into a live monitor: it remembers the state of key A, follows the key and its subkeys with `RegNotifyChangeKeyValue`, and after every change shows what was added, removed or changed since the start. Good for finding out what a setting, a program or an installer really writes. Press **Stop watching** to end it.
 
-### Remote registry (` -Connect remote- `)
+### Remote registry (`Connect remote`)
 
 Asks for a computer name or IP address and adds `HKEY_LOCAL_MACHINE@NAME` and `HKEY_USERS@NAME` to the root. Browsing, editing, export and the key search work there. It needs the **Remote Registry** service on that computer (it is off by default in current Windows), an administrator account there and RPC through the firewall. ` -Disconnect- ` at the root of such a hive closes the connection. The whole-registry search and the snapshots cover the local registry only. Command: `remote [computer]`, `disconnect`.
 
@@ -256,7 +256,7 @@ In the search, compare and cleanup windows: **Esc** closes, **Ctrl+A** selects a
 
 ## Settings
 
-The settings are optional and live in `RegistryExtreme.ini` next to the plugin (see `RegistryExtreme.ini.example`). The easy way is the root row **`⚙ Settings`**: it opens a window with all of them, and writes only the keys you changed. The table below lists the keys for editing by hand.
+The settings are optional and live in `RegistryExtreme.ini` next to the plugin (see `RegistryExtreme.ini.example`). The easy way is the root row **`Settings`**: it opens a window with all of them, and writes only the keys you changed. The table below lists the keys for editing by hand.
 
 | Key | Meaning |
 |---|---|
@@ -265,8 +265,8 @@ The settings are optional and live in `RegistryExtreme.ini` next to the plugin (
 | `View` | `0` native (default), `32` the 32-bit view, `64` the 64-bit view |
 | `BackupDeleted` | `1` (default): save deleted keys and values as `.reg` in `Deleted\` first; `0` off |
 | `ShowRegeditEntry` | `1` (default): the ` -Open in regedit- ` row in every key; `0` hides it |
-| `SettingsEntry` | `1` (default): the root row `⚙ Settings`, which opens the settings window (every setting of this table, no ini editing needed); `0` hides it |
-| `ServiceRowsLast` | `1` (default): the service rows (` -Add Value- `, ` -Search- `, ` -Autoruns- ` …) sort after the keys and values, by an invisible leading character in their name; `0` = plain names |
+| `SettingsEntry` | `1` (default): the root row `Settings`, which opens the settings window (every setting of this table, no ini editing needed); `0` hides it |
+| `ServiceRowsLast` | `1` (default): the service rows (` -Add Value- `, ` -Search- `, `Autoruns` …) sort after the keys and values, by an invisible leading character in their name; `0` = plain names |
 | `SnapshotIgnore` | extra keys that snapshots skip, full paths separated by `;` |
 | `SnapshotDir` | folder for snapshots (and the `Undo` and `Cleaner` backups in it); env variables allowed, a relative path is relative to the plugin folder; default `%USERPROFILE%\Snaps` |
 
@@ -293,9 +293,14 @@ The settings are optional and live in `RegistryExtreme.ini` next to the plugin (
 
 ## Changelog
 
+### 1.2.1 (2026-12-05)
+
+- **Design pass:** every row of the root has its own icon (Autoruns, Tweaks, Compare keys, Connect remote, Load / Unload hive, Permissions, Settings: a gear), no row shares the broom of Cleanup any more. The rows of the root lost their glyphs and dashes (`Bookmarks`, `Snapshots`, `Settings`, `Cleanup` ...) and are recognised only directly under the root, so a key called "Settings" stays a key. The rows inside keys keep `-Search-` style names, without the extra leading space.
+- Autoruns: wider status and category columns, "Task" instead of "Task (Scheduler)".
+
 ### 1.2 (2026-12-05)
 
-- **Settings window:** the root row `⚙ Settings` (or the command `settings`) opens a window with check boxes, fields and lists for every ini setting: language, theme, registry view, service rows, backups of deleted keys, the snapshot folder and the keys snapshots skip. Only the changed keys are written to the ini; the panel refreshes at once.
+- **Settings window:** the root row `Settings` (or the command `settings`) opens a window with check boxes, fields and lists for every ini setting: language, theme, registry view, service rows, backups of deleted keys, the snapshot folder and the keys snapshots skip. Only the changed keys are written to the ini; the panel refreshes at once.
 
 ### 1.1.3 (2026-12-03)
 

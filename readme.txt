@@ -1,4 +1,4 @@
-RegistryExtreme 1.2 - the Windows registry in Total Commander (file system plugin, 32 and 64 bit)
+RegistryExtreme 1.2.1 - the Windows registry in Total Commander (file system plugin, 32 and 64 bit)
 =====================================================================================================
 
 RegistryExtreme shows the Windows registry as a virtual folder in Network Neighborhood
@@ -13,14 +13,14 @@ Requires Windows 7 or later (snapshots: Windows 8 or later). Developed on Window
 Total Commander 11.58 (64-bit).
 
 INSTALLATION
-  Open RegistryExtreme-1.2.zip in Total Commander and confirm. Then: Network Neighborhood
+  Open RegistryExtreme-1.2.1.zip in Total Commander and confirm. Then: Network Neighborhood
   (\\\ in the command line) -> "RegistryExtreme", or type  cd \\\RegistryExtreme\
   The plugin keeps a few files next to itself, so its folder must be writable.
   Changing HKEY_LOCAL_MACHINE needs Total Commander to run as administrator.
 
 WHAT YOU SEE
   Root: HKEY_CLASSES_ROOT, HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE, HKEY_USERS, HKEY_CURRENT_CONFIG,
-  and the rows  -Cleanup- ,  "* Bookmarks" ,  "<> Snapshots" .
+  and the rows  Cleanup ,  "* Bookmarks" ,  "<> Snapshots" .
   In a key: keys are folders, values are files with an icon per type and the columns
   Type, Size, Date (time of the key's last write), Value. Rows in every key:
     -Add Value-          a new value here
@@ -38,15 +38,15 @@ KEYS
   F5 of a .reg file into the plugin imports it (after a question)
 
 REPAIR AND TUNING TOOLS (1.1)
-  -Load hive-       load SYSTEM / SOFTWARE / NTUSER.DAT ... of another Windows as HKLM\RE_<drive>_<name>
+  Load hive       load SYSTEM / SOFTWARE / NTUSER.DAT ... of another Windows as HKLM\RE_<drive>_<name>
                     (one file, or all hives of a ...\System32\config folder); -Unload hive- or: unload all
-  -Autoruns-        everything that starts with Windows (Run, Winlogon, AppInit, IFEO, services, drivers,
+  Autoruns        everything that starts with Windows (Run, Winlogon, AppInit, IFEO, services, drivers,
                     shell extensions, Active Setup, Startup folders, logon tasks) with file / signature /
                     company check; disable a Run entry, delete what is safe (.reg backup first)
   -Permissions-     the Windows permissions / owner dialog for the key
-  -Tweaks-          reversible settings (Explorer, taskbar, privacy, system) with a .reg backup first
-  -Compare keys-    two keys or .reg files (A, B) -> added / removed / changed; "Watch" follows a key live
-  -Connect remote-  the registry of another computer (Remote Registry service + admin account needed)
+  Tweaks          reversible settings (Explorer, taskbar, privacy, system) with a .reg backup first
+  Compare keys    two keys or .reg files (A, B) -> added / removed / changed; "Watch" follows a key live
+  Connect remote  the registry of another computer (Remote Registry service + admin account needed)
 
 COMMANDS (type in the command line while the plugin panel is active)
   goto <path>   go to a key; regedit paths are accepted (Computer\HKLM\..., HKCU\..., quotes)
