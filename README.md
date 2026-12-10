@@ -11,7 +11,7 @@
 - **Repair and tuning tools (1.1).** Load the registry hives of another Windows (offline repair), **Autoruns** with signature check, a **permissions** dialog, a catalogue of reversible **tweaks**, **compare two keys / `.reg` files** with a live **watch**, and the **registry of another computer**. See [Repair and tuning tools](#repair-and-tuning-tools).
 - Windows and messages in **English, Ukrainian and Russian** (follow Total Commander), light and dark theme, 32-bit and 64-bit, only system DLLs, no installer, no driver, no network (except the remote registry you ask for).
 
-Freeware. Version **1.2.2**. [Download](https://github.com/sergiokapone/tc-registryextreme/releases/latest)
+Freeware. Version **1.3**. [Download](https://github.com/sergiokapone/tc-registryextreme/releases/latest)
 
 [![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — RegistryExtreme is free; if it is useful to you, a small donation helps to keep it going.
 
@@ -41,7 +41,7 @@ Freeware. Version **1.2.2**. [Download](https://github.com/sergiokapone/tc-regis
 
 ## Installation
 
-1. Download `RegistryExtreme-1.2.2.zip` from the [releases page](https://github.com/sergiokapone/tc-registryextreme/releases/latest).
+1. Download `RegistryExtreme-1.3.zip` from the [releases page](https://github.com/sergiokapone/tc-registryextreme/releases/latest).
 2. Open the zip in Total Commander (Enter on it) and confirm the installation. Total Commander copies the plugin to its `plugins\wfx\RegistryExtreme` folder and registers it.
 3. Open **Network Neighborhood** (the "Network" button of the drive bar, or type `\\\` in the command line) and enter **RegistryExtreme**. Or type `cd \\\RegistryExtreme\` in the command line, or put that command on a button.
 
@@ -266,6 +266,8 @@ The settings are optional and live in `RegistryExtreme.ini` next to the plugin (
 | `BackupDeleted` | `1` (default): save deleted keys and values as `.reg` in `Deleted\` first; `0` off |
 | `ShowRegeditEntry` | `1` (default): the ` -Open in regedit- ` row in every key; `0` hides it |
 | `CopyKey` | `reg` (default): F5 / drag of a key writes one `.reg` file with the whole key; `folder`: a folder tree with a `.reg` fragment per value |
+| `History` | `1` (default): journal of changes with Undo (root row `History`); `0` off |
+| `HistoryKeep` / `HistoryDays` | how many changes are kept (100) / entries older than this many days are removed (60, `0` = never) |
 | `SettingsEntry` | `1` (default): the root row `Settings`, which opens the settings window (every setting of this table, no ini editing needed); `0` hides it |
 | `ServiceRowsLast` | `1` (default): the service rows (` -Add Value- `, ` -Search- `, `Autoruns` …) sort after the keys and values, by an invisible leading character in their name; `0` = plain names |
 | `SnapshotIgnore` | extra keys that snapshots skip, full paths separated by `;` |
@@ -293,6 +295,12 @@ The settings are optional and live in `RegistryExtreme.ini` next to the plugin (
 - Developed on Windows 10 with Total Commander 11.58 (64-bit); the 32-bit build is built from the same source.
 
 ## Changelog
+
+### 1.3 (2026-12-11)
+
+- **History of changes with Undo.** New root row `History`: before every copy, move, delete, new key and edited value the plugin saves the previous state (a `.reg` per touched key or value, in `<SnapshotDir>\History\`). The window lists the changes, newest first; **Undo selected** puts the previous state back (undo from the newest down). Import of a `.reg` and remote registries are not recorded; HKLM needs administrator rights, as the change itself did.
+- **Cleaning the journal:** remove one entry, remove entries older than `HistoryDays` (default 60), clear all; old entries are also removed automatically, at most `HistoryKeep` (100) are kept. `History=0` (or the check box in Settings) switches the journal off.
+- Everything of 1.2.2 is included (one `.reg` per copied key, `.reg` extension of copied values, second CLSID of the classic context menu tweak).
 
 ### 1.2.2 (2026-12-11)
 
