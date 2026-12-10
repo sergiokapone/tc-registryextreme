@@ -19,3 +19,5 @@ ShowRegeditEntry=1
 ServiceRowsLast=1
 ; the root row "Settings" (1 = show, 0 = hide; then edit this file by hand)
 SettingsEntry=1
+; F5 / drag of a key out of the plugin: reg = one .reg file with the whole key, folder = a tree of folders with a .reg per value
+;CopyKey=reg
