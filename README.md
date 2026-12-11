@@ -323,6 +323,7 @@ The settings are optional and live in `RegistryExtreme.ini` next to the plugin (
 
 ### 1.4.2 (2026-12-11)
 
+- **Right click on the plugin folder > Properties opens its Settings window** (also from the row `Settings`). On a key, Properties still opens it in regedit.
 - **Fixed:** after a plugin menu (right click in the plugin windows) the menus and dialogs of Total Commander itself turned **light** in a dark theme. The plugin now restores the menu theme mode it changed.
 - **Fixed:** tweaks with a long text value (for example a command line) were never shown as applied: string values are now compared up to 899 characters (was 63).
 
