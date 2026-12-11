@@ -11,7 +11,7 @@
 - **Repair and tuning tools (1.1).** Load the registry hives of another Windows (offline repair), **Autoruns** with signature check, a **permissions** dialog, a catalogue of reversible **tweaks**, **compare two keys / `.reg` files** with a live **watch**, and the **registry of another computer**. See [Repair and tuning tools](#repair-and-tuning-tools).
 - Windows and messages in **English, Ukrainian and Russian** (follow Total Commander), light and dark theme, 32-bit and 64-bit, only system DLLs, no installer, no driver, no network (except the remote registry you ask for).
 
-Freeware. Version **1.3**. [Download](https://github.com/sergiokapone/tc-registryextreme/releases/latest)
+Freeware. Version **1.3.1**. [Download](https://github.com/sergiokapone/tc-registryextreme/releases/latest)
 
 [![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — RegistryExtreme is free; if it is useful to you, a small donation helps to keep it going.
 
@@ -41,7 +41,7 @@ Freeware. Version **1.3**. [Download](https://github.com/sergiokapone/tc-registr
 
 ## Installation
 
-1. Download `RegistryExtreme-1.3.zip` from the [releases page](https://github.com/sergiokapone/tc-registryextreme/releases/latest).
+1. Download `RegistryExtreme-1.3.1.zip` from the [releases page](https://github.com/sergiokapone/tc-registryextreme/releases/latest).
 2. Open the zip in Total Commander (Enter on it) and confirm the installation. Total Commander copies the plugin to its `plugins\wfx\RegistryExtreme` folder and registers it.
 3. Open **Network Neighborhood** (the "Network" button of the drive bar, or type `\\\` in the command line) and enter **RegistryExtreme**. Or type `cd \\\RegistryExtreme\` in the command line, or put that command on a button.
 
@@ -181,7 +181,7 @@ Nothing is selected for you. Select the rows (Ctrl+A or **Select all**), press *
 
 - **Bookmarks.** The folder `Bookmarks` in the root. `bm` (or `bm name`) in the command line bookmarks the key you are in; F7 in the folder and a registry path (as copied from regedit) adds that path; Enter goes to the key; F8 deletes, F6 renames. They are stored in `Bookmarks.ini` next to the plugin (Unicode).
 - **Import.** F5 of a `.reg` file into the plugin asks for a confirmation and imports it with `reg.exe` (the 32-bit or 64-bit view as set by `View=`). Keys under `HKEY_LOCAL_MACHINE` need administrator rights.
-- **Export.** The command `export` saves the key you are in, with all subkeys, as one `.reg` file (a Save dialog opens). F3 / F5 on a single value gives a `.reg` fragment. **F5 or drag of a key** (a folder) into a disk panel gives, by default, one file `<key>.reg` with the whole key and its subkeys (inside a folder named like the key); with `CopyKey=folder` you get the tree of folders with one `.reg` fragment per value instead. The copied value files always get the `.reg` extension.
+- **Export.** The command `export` saves the key you are in, with all subkeys, as one `.reg` file (a Save dialog opens). F3 / F5 on a single value gives a `.reg` fragment. **F5 or drag of a key** (a folder) into a disk panel gives, by default, one file `<key>.reg` with the whole key and its subkeys (inside a folder named like the key); with `CopyKey=single` the same file is written without that folder; with `CopyKey=folder` you get the tree of folders with one `.reg` fragment per value instead. The copied value files always get the `.reg` extension.
 - **Jump from outside.** To open a key from a script or a button, start Total Commander with `TOTALCMD64.EXE /O /S /L="\\\RegistryExtreme\HKEY_CURRENT_USER\Software"`. The `goto` command in the command line takes a path as regedit shows it (`Computer\HKLM\…`, `HKCU\…`, with quotes or without).
 
 ## Repair and tuning tools
@@ -265,7 +265,7 @@ The settings are optional and live in `RegistryExtreme.ini` next to the plugin (
 | `View` | `0` native (default), `32` the 32-bit view, `64` the 64-bit view |
 | `BackupDeleted` | `1` (default): save deleted keys and values as `.reg` in `Deleted\` first; `0` off |
 | `ShowRegeditEntry` | `1` (default): the ` -Open in regedit- ` row in every key; `0` hides it |
-| `CopyKey` | `reg` (default): F5 / drag of a key writes one `.reg` file with the whole key; `folder`: a folder tree with a `.reg` fragment per value |
+| `CopyKey` | `reg` (default): F5 / drag of a key writes one `.reg` file with the whole key, inside a folder named like the key; `single`: the same `.reg` file without that folder; `folder`: a folder tree with a `.reg` fragment per value |
 | `History` | `1` (default): journal of changes with Undo (root row `History`); `0` off |
 | `HistoryKeep` / `HistoryDays` | how many changes are kept (100) / entries older than this many days are removed (60, `0` = never) |
 | `SettingsEntry` | `1` (default): the root row `Settings`, which opens the settings window (every setting of this table, no ini editing needed); `0` hides it |
@@ -295,6 +295,11 @@ The settings are optional and live in `RegistryExtreme.ini` next to the plugin (
 - Developed on Windows 10 with Total Commander 11.58 (64-bit); the 32-bit build is built from the same source.
 
 ## Changelog
+
+### 1.3.1 (2026-12-11)
+
+- **`CopyKey=single`** (also in Settings): F5 / drag of a key gives one `<key>.reg` file and no extra folder. Total Commander always creates a folder for a copied directory first; the plugin writes the file next to it and removes the empty folder (the way the old Registry plugin did it). Default stays `reg` (the file inside a folder). Issue #1.
+- **All plugin windows open centered on the Total Commander window** (cleanup, autoruns, tweaks, search, compare, new snapshot), like the Settings window did before. Issue #3.
 
 ### 1.3 (2026-12-11)
 
