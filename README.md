@@ -329,18 +329,32 @@ The settings are optional and live in `RegistryExtreme.ini` next to the plugin (
 
 ### 1.4.1 (2026-12-11)
 
-- **`TweaksDir`** (ini and Settings window): the folder of your own tweaks can be anywhere (env variables allowed), default `Tweaks` next to the plugin.
-- **Button "Folder of own tweaks"** in the Tweaks window shows that folder in the other panel of Total Commander (creates it when missing).
-- The group is called **Custom tweaks (.reg)**.
+#### Added
+- **`TweaksDir`** (ini and Settings window): the folder of your own tweaks can be anywhere (environment variables allowed); default `Tweaks` next to the plugin.
+- **Button "Folder of own tweaks"** in the Tweaks window: shows that folder in the other panel of Total Commander (creates it when missing).
+
+#### Notes
+- The group of the `.reg` tweaks is now called **Custom tweaks (.reg)**.
 
 ### 1.4 (2026-12-11)
 
-- **Your own tweaks.** Every `.reg` file in the folder `Tweaks` next to the plugin is a tweak in the Tweaks window (group **Custom tweaks (.reg)**): the title and description come from `; Name:` / `; Description:` comment lines, the value written on Revert from `; off:`. 23 ready ones from the script `win10_11_tweaks.bat` by wincmd64 are in the package.
+#### Added
+- **Your own tweaks.** Every `.reg` file in the folder `Tweaks` next to the plugin is a tweak in the Tweaks window (group **Custom tweaks (.reg)**): the title and description come from `; Name:` / `; Description:` comment lines, the value written on Revert from `; off:`. Apply, Revert and the backup before every change work as for the built-in tweaks.
+- 23 ready tweaks from the script `win10_11_tweaks.bat` by wincmd64 in the folder `Tweaks` of the package (issue #3).
+
+#### Notes
+- Only `REG_DWORD` and `REG_SZ` values are used, up to 18 per file. Services, scheduled tasks and power settings of that script are not registry values and are not included.
 
 ### 1.3.1 (2026-12-11)
 
-- **`CopyKey=single`** (also in Settings): F5 / drag of a key gives one `<key>.reg` file and no extra folder. Total Commander always creates a folder for a copied directory first; the plugin writes the file next to it and removes the empty folder (the way the old Registry plugin did it). Default stays `reg` (the file inside a folder). Issue #1.
-- **All plugin windows open centered on the Total Commander window** (cleanup, autoruns, tweaks, search, compare, new snapshot), like the Settings window did before. Issue #3.
+#### Added
+- **`CopyKey=single`** (also in Settings): F5 / drag of a key gives one `<key>.reg` file and no extra folder (issue #1).
+
+#### Fixed
+- **All plugin windows** (cleanup, autoruns, tweaks, search, compare, new snapshot) **open centered on the Total Commander window**, like the Settings window; before, they appeared wherever Windows put them (issue #3).
+
+#### Notes
+- Total Commander always creates a folder for a copied directory first; with `CopyKey=single` the plugin writes the file next to it and removes the empty folder (the way the old Registry plugin did it). The default stays `reg`: the file inside a folder.
 
 ### 1.3 (2026-12-11)
 
