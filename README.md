@@ -11,7 +11,7 @@
 - **Repair and tuning tools (1.1).** Load the registry hives of another Windows (offline repair), **Autoruns** with signature check, a **permissions** dialog, a catalogue of reversible **tweaks**, **compare two keys / `.reg` files** with a live **watch**, and the **registry of another computer**. See [Repair and tuning tools](#repair-and-tuning-tools).
 - Windows and messages in **English, Ukrainian and Russian** (follow Total Commander), light and dark theme, 32-bit and 64-bit, only system DLLs, no installer, no driver, no network (except the remote registry you ask for).
 
-Freeware. Version **1.4.1**. [Download](https://github.com/sergiokapone/tc-registryextreme/releases/latest)
+Freeware. Version **1.4.2**. [Download](https://github.com/sergiokapone/tc-registryextreme/releases/latest)
 
 [![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — RegistryExtreme is free; if it is useful to you, a small donation helps to keep it going.
 
@@ -41,7 +41,7 @@ Freeware. Version **1.4.1**. [Download](https://github.com/sergiokapone/tc-regis
 
 ## Installation
 
-1. Download `RegistryExtreme-1.4.1.zip` from the [releases page](https://github.com/sergiokapone/tc-registryextreme/releases/latest).
+1. Download `RegistryExtreme-1.4.2.zip` from the [releases page](https://github.com/sergiokapone/tc-registryextreme/releases/latest).
 2. Open the zip in Total Commander (Enter on it) and confirm the installation. Total Commander copies the plugin to its `plugins\wfx\RegistryExtreme` folder and registers it.
 3. Open **Network Neighborhood** (the "Network" button of the drive bar, or type `\\\` in the command line) and enter **RegistryExtreme**. Or type `cd \\\RegistryExtreme\` in the command line, or put that command on a button.
 
@@ -320,6 +320,11 @@ The settings are optional and live in `RegistryExtreme.ini` next to the plugin (
 - Developed on Windows 10 with Total Commander 11.58 (64-bit); the 32-bit build is built from the same source.
 
 ## Changelog
+
+### 1.4.2 (2026-12-11)
+
+- **Fixed:** after a plugin menu (right click in the plugin windows) the menus and dialogs of Total Commander itself turned **light** in a dark theme. The plugin now restores the menu theme mode it changed.
+- **Fixed:** tweaks with a long text value (for example a command line) were never shown as applied: string values are now compared up to 899 characters (was 63).
 
 ### 1.4.1 (2026-12-11)
 
