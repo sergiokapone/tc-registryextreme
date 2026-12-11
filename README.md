@@ -11,7 +11,7 @@
 - **Repair and tuning tools (1.1).** Load the registry hives of another Windows (offline repair), **Autoruns** with signature check, a **permissions** dialog, a catalogue of reversible **tweaks**, **compare two keys / `.reg` files** with a live **watch**, and the **registry of another computer**. See [Repair and tuning tools](#repair-and-tuning-tools).
 - Windows and messages in **English, Ukrainian and Russian** (follow Total Commander), light and dark theme, 32-bit and 64-bit, only system DLLs, no installer, no driver, no network (except the remote registry you ask for).
 
-Freeware. Version **1.3.1**. [Download](https://github.com/sergiokapone/tc-registryextreme/releases/latest)
+Freeware. Version **1.4**. [Download](https://github.com/sergiokapone/tc-registryextreme/releases/latest)
 
 [![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — RegistryExtreme is free; if it is useful to you, a small donation helps to keep it going.
 
@@ -41,7 +41,7 @@ Freeware. Version **1.3.1**. [Download](https://github.com/sergiokapone/tc-regis
 
 ## Installation
 
-1. Download `RegistryExtreme-1.3.1.zip` from the [releases page](https://github.com/sergiokapone/tc-registryextreme/releases/latest).
+1. Download `RegistryExtreme-1.4.zip` from the [releases page](https://github.com/sergiokapone/tc-registryextreme/releases/latest).
 2. Open the zip in Total Commander (Enter on it) and confirm the installation. Total Commander copies the plugin to its `plugins\wfx\RegistryExtreme` folder and registers it.
 3. Open **Network Neighborhood** (the "Network" button of the drive bar, or type `\\\` in the command line) and enter **RegistryExtreme**. Or type `cd \\\RegistryExtreme\` in the command line, or put that command on a button.
 
@@ -218,6 +218,30 @@ The standard Windows dialog (the one regedit has): permissions, **Advanced**, **
 
 A catalogue of well-known, reversible settings (Explorer, taskbar and Start, privacy, system): file extensions and hidden files, the classic context menu of Windows 11, taskbar search box, Task View button, ads in Start, Widgets and Copilot policies, telemetry, error reporting, Game DVR, OneDrive, long paths, NumLock, Sticky Keys prompt, dark mode for apps, the lock screen. The list shows whether each tweak is applied now (green); **Apply** and **Revert** work on the selected ones. Before every change the previous state of all touched values is saved to `Snapshots\Tweaks\*.reg` (double-click it to put things back). Some changes need an Explorer restart or a sign-out. Command: `tweaks`.
 
+#### Your own tweaks
+
+Every `.reg` file in the folder `Tweaks` next to the plugin is one more tweak, shown in the group **My tweaks (.reg)**; **Refresh** reads the folder again. The package comes with 23 ready ones taken from the script [win10_11_tweaks.bat](https://github.com/wincmd64/scripts/blob/main/win10_11_tweaks.bat) (ads and suggestions, protected system files, compact Explorer, taskbar clicks, clipboard history, startup without delay, ...): keep the ones you want, delete the rest.
+
+![Own tweaks](screenshots/14-tweaks-own.png)
+
+A tweak is a normal `.reg` file (only `REG_DWORD` and `REG_SZ` values are used); lines starting with `;` are comments for the plugin, regedit ignores them:
+
+```
+Windows Registry Editor Version 5.00
+
+; Name: Show protected system files
+; Name.ru: Показывать защищённые системные файлы
+; Description: With "Hidden items" on, also show the protected files
+
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced]
+; off: dword:00000000
+"ShowSuperHidden"=dword:00000001
+```
+
+- `Name` and `Description` (also `.uk` / `.ru` / `.en` variants) give the texts; without a name the file name is used.
+- The tweak is **on** when every value of the file equals the registry. **Apply** writes the values; **Revert** writes the value of the `; off:` line just above it (`dword:..`, `"text"` or `delete`; without the line the value is deleted).
+- Up to 18 values in a file; `HKEY_LOCAL_MACHINE` needs administrator rights. The previous state is saved to `Snapshots\Tweaks\*.reg` before every change, as for the built-in tweaks.
+
 ### Compare keys and `.reg` files, watch (`Compare keys`)
 
 ![Compare keys](screenshots/13-compare-keys.png)
@@ -295,6 +319,10 @@ The settings are optional and live in `RegistryExtreme.ini` next to the plugin (
 - Developed on Windows 10 with Total Commander 11.58 (64-bit); the 32-bit build is built from the same source.
 
 ## Changelog
+
+### 1.4 (2026-12-11)
+
+- **Your own tweaks.** Every `.reg` file in the folder `Tweaks` next to the plugin is a tweak in the Tweaks window (group **My tweaks (.reg)**): the title and description come from `; Name:` / `; Description:` comment lines, the value written on Revert from `; off:`. 23 ready ones from the script `win10_11_tweaks.bat` by wincmd64 are in the package.
 
 ### 1.3.1 (2026-12-11)
 
