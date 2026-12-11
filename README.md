@@ -11,7 +11,7 @@
 - **Repair and tuning tools (1.1).** Load the registry hives of another Windows (offline repair), **Autoruns** with signature check, a **permissions** dialog, a catalogue of reversible **tweaks**, **compare two keys / `.reg` files** with a live **watch**, and the **registry of another computer**. See [Repair and tuning tools](#repair-and-tuning-tools).
 - Windows and messages in **English, Ukrainian and Russian** (follow Total Commander), light and dark theme, 32-bit and 64-bit, only system DLLs, no installer, no driver, no network (except the remote registry you ask for).
 
-Freeware. Version **1.4**. [Download](https://github.com/sergiokapone/tc-registryextreme/releases/latest)
+Freeware. Version **1.4.1**. [Download](https://github.com/sergiokapone/tc-registryextreme/releases/latest)
 
 [![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — RegistryExtreme is free; if it is useful to you, a small donation helps to keep it going.
 
@@ -41,7 +41,7 @@ Freeware. Version **1.4**. [Download](https://github.com/sergiokapone/tc-registr
 
 ## Installation
 
-1. Download `RegistryExtreme-1.4.zip` from the [releases page](https://github.com/sergiokapone/tc-registryextreme/releases/latest).
+1. Download `RegistryExtreme-1.4.1.zip` from the [releases page](https://github.com/sergiokapone/tc-registryextreme/releases/latest).
 2. Open the zip in Total Commander (Enter on it) and confirm the installation. Total Commander copies the plugin to its `plugins\wfx\RegistryExtreme` folder and registers it.
 3. Open **Network Neighborhood** (the "Network" button of the drive bar, or type `\\\` in the command line) and enter **RegistryExtreme**. Or type `cd \\\RegistryExtreme\` in the command line, or put that command on a button.
 
@@ -220,7 +220,7 @@ A catalogue of well-known, reversible settings (Explorer, taskbar and Start, pri
 
 #### Your own tweaks
 
-Every `.reg` file in the folder `Tweaks` next to the plugin is one more tweak, shown in the group **My tweaks (.reg)**; **Refresh** reads the folder again. The package comes with 23 ready ones taken from the script [win10_11_tweaks.bat](https://github.com/wincmd64/scripts/blob/main/win10_11_tweaks.bat) (ads and suggestions, protected system files, compact Explorer, taskbar clicks, clipboard history, startup without delay, ...): keep the ones you want, delete the rest.
+Every `.reg` file in the folder `Tweaks` next to the plugin (or in the folder set by `TweaksDir` in the ini or in the Settings window) is one more tweak, shown in the group **Custom tweaks (.reg)**; **Refresh** reads the folder again; the button **Folder of own tweaks** shows it in the other panel of Total Commander. The package comes with 23 ready ones taken from the script [win10_11_tweaks.bat](https://github.com/wincmd64/scripts/blob/main/win10_11_tweaks.bat) (ads and suggestions, protected system files, compact Explorer, taskbar clicks, clipboard history, startup without delay, ...): keep the ones you want, delete the rest.
 
 ![Own tweaks](screenshots/14-tweaks-own.png)
 
@@ -289,6 +289,7 @@ The settings are optional and live in `RegistryExtreme.ini` next to the plugin (
 | `View` | `0` native (default), `32` the 32-bit view, `64` the 64-bit view |
 | `BackupDeleted` | `1` (default): save deleted keys and values as `.reg` in `Deleted\` first; `0` off |
 | `ShowRegeditEntry` | `1` (default): the ` -Open in regedit- ` row in every key; `0` hides it |
+| `TweaksDir` | folder of your own tweaks (`.reg` files shown in the Tweaks window); env variables allowed, a relative path is taken from the plugin folder; default `Tweaks` |
 | `CopyKey` | `reg` (default): F5 / drag of a key writes one `.reg` file with the whole key, inside a folder named like the key; `single`: the same `.reg` file without that folder; `folder`: a folder tree with a `.reg` fragment per value |
 | `History` | `1` (default): journal of changes with Undo (root row `History`); `0` off |
 | `HistoryKeep` / `HistoryDays` | how many changes are kept (100) / entries older than this many days are removed (60, `0` = never) |
@@ -320,9 +321,15 @@ The settings are optional and live in `RegistryExtreme.ini` next to the plugin (
 
 ## Changelog
 
+### 1.4.1 (2026-12-11)
+
+- **`TweaksDir`** (ini and Settings window): the folder of your own tweaks can be anywhere (env variables allowed), default `Tweaks` next to the plugin.
+- **Button "Folder of own tweaks"** in the Tweaks window shows that folder in the other panel of Total Commander (creates it when missing).
+- The group is called **Custom tweaks (.reg)**.
+
 ### 1.4 (2026-12-11)
 
-- **Your own tweaks.** Every `.reg` file in the folder `Tweaks` next to the plugin is a tweak in the Tweaks window (group **My tweaks (.reg)**): the title and description come from `; Name:` / `; Description:` comment lines, the value written on Revert from `; off:`. 23 ready ones from the script `win10_11_tweaks.bat` by wincmd64 are in the package.
+- **Your own tweaks.** Every `.reg` file in the folder `Tweaks` next to the plugin is a tweak in the Tweaks window (group **Custom tweaks (.reg)**): the title and description come from `; Name:` / `; Description:` comment lines, the value written on Revert from `; off:`. 23 ready ones from the script `win10_11_tweaks.bat` by wincmd64 are in the package.
 
 ### 1.3.1 (2026-12-11)
 

@@ -21,6 +21,8 @@ ServiceRowsLast=1
 SettingsEntry=1
 ; F5 / drag of a key out of the plugin: reg = one .reg file with the whole key (inside a folder named like the key), single = the same .reg but without that folder, folder = a tree of folders with a .reg per value
 ;CopyKey=reg
+; Folder of your own tweaks (.reg files shown in the Tweaks window); env variables allowed, relative = to the plugin folder
+;TweaksDir=Tweaks
 ; History of changes with Undo (copy, move, delete, new key, edited value): saved in <SnapshotDir>\History\; HistoryKeep = how many changes are kept
 ;History=1
 ;HistoryKeep=100
