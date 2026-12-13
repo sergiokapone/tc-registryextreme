@@ -11,7 +11,7 @@
 - **Repair and tuning tools (1.1).** Load the registry hives of another Windows (offline repair), **Autoruns** with signature check, a **permissions** dialog, a catalogue of reversible **tweaks**, **compare two keys / `.reg` files** with a live **watch**, and the **registry of another computer**. See [Repair and tuning tools](#repair-and-tuning-tools).
 - Windows and messages in **English, Ukrainian and Russian** (follow Total Commander), light and dark theme, 32-bit and 64-bit, only system DLLs, no installer, no driver, no network (except the remote registry you ask for).
 
-Freeware. Version **1.4.2**. [Download](https://github.com/sergiokapone/tc-registryextreme/releases/latest)
+Freeware. Version **1.5**. [Download](https://github.com/sergiokapone/tc-registryextreme/releases/latest)
 
 [![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — RegistryExtreme is free; if it is useful to you, a small donation helps to keep it going.
 
@@ -41,7 +41,7 @@ Freeware. Version **1.4.2**. [Download](https://github.com/sergiokapone/tc-regis
 
 ## Installation
 
-1. Download `RegistryExtreme-1.4.2.zip` from the [releases page](https://github.com/sergiokapone/tc-registryextreme/releases/latest).
+1. Download `RegistryExtreme-1.5.zip` from the [releases page](https://github.com/sergiokapone/tc-registryextreme/releases/latest).
 2. Open the zip in Total Commander (Enter on it) and confirm the installation. Total Commander copies the plugin to its `plugins\wfx\RegistryExtreme` folder and registers it.
 3. Open **Network Neighborhood** (the "Network" button of the drive bar, or type `\\\` in the command line) and enter **RegistryExtreme**. Or type `cd \\\RegistryExtreme\` in the command line, or put that command on a button.
 
@@ -291,7 +291,7 @@ The settings are optional and live in `RegistryExtreme.ini` next to the plugin (
 | `ShowRegeditEntry` | `1` (default): the ` -Open in regedit- ` row in every key; `0` hides it |
 | `TweaksDir` | folder of your own tweaks (`.reg` files shown in the Tweaks window); env variables allowed, a relative path is taken from the plugin folder; default `Tweaks` |
 | `CopyKey` | `reg` (default): F5 / drag of a key writes one `.reg` file with the whole key, inside a folder named like the key; `single`: the same `.reg` file without that folder; `folder`: a folder tree with a `.reg` fragment per value |
-| `History` | `1` (default): journal of changes with Undo (root row `History`); `0` off |
+| `History` | `1` (default): journal of every change made by the plugin, with Undo (root row `History`); `0` off |
 | `HistoryKeep` / `HistoryDays` | how many changes are kept (100) / entries older than this many days are removed (60, `0` = never) |
 | `SettingsEntry` | `1` (default): the root row `Settings`, which opens the settings window (every setting of this table, no ini editing needed); `0` hides it |
 | `ServiceRowsLast` | `1` (default): the service rows (` -Add Value- `, ` -Search- `, `Autoruns` …) sort after the keys and values, by an invisible leading character in their name; `0` = plain names |
@@ -320,6 +320,19 @@ The settings are optional and live in `RegistryExtreme.ini` next to the plugin (
 - Developed on Windows 10 with Total Commander 11.58 (64-bit); the 32-bit build is built from the same source.
 
 ## Changelog
+
+### 1.5 (2026-12-13)
+
+#### Added
+- **The History now records every change the plugin makes**, not only the panel operations: **import of a `.reg`** (F5 of a file into the plugin), **tweaks** (Apply / Revert), **Cleanup**, **Autoruns** (delete, enable / disable) and **Roll back selected** of a snapshot. Each can be undone from the History window like a copy or a delete.
+- For an import the plugin reads the file first and saves only what it touches: the values it sets or deletes, the keys it deletes, and keys it creates as "did not exist" (the undo removes them again, with the new parent keys).
+
+#### Fixed
+- A string value with a line break was written into `.reg` files (F5 of a value, backups, History) as a quoted text that does not import back correctly; such strings are now written as `hex(1):`, byte for byte.
+- Undo found the wrong key or value when its name had characters outside the ANSI code page (for example Chinese, or Cyrillic on an English Windows), spaces at the ends, or the name `-`; names longer than 299 characters were cut. The journal is now stored in Unicode.
+- Deleting a key exported its whole tree twice (backup in `Deleted` and the History); now once.
+- Undo of a large change runs one import instead of one per key or value.
+- A very long path could overflow an internal buffer.
 
 ### 1.4.2 (2026-12-11)
 
@@ -358,7 +371,7 @@ The settings are optional and live in `RegistryExtreme.ini` next to the plugin (
 
 ### 1.3 (2026-12-11)
 
-- **History of changes with Undo.** New root row `History`: before every copy, move, delete, new key and edited value the plugin saves the previous state (a `.reg` per touched key or value, in `<SnapshotDir>\History\`). The window lists the changes, newest first; **Undo selected** puts the previous state back (undo from the newest down). Import of a `.reg` and remote registries are not recorded; HKLM needs administrator rights, as the change itself did.
+- **History of changes with Undo.** New root row `History`: before every copy, move, delete, new key and edited value the plugin saves the previous state (a `.reg` per touched key or value, in `<SnapshotDir>\History\`). The window lists the changes, newest first; **Undo selected** puts the previous state back (undo from the newest down). Remote registries are not recorded (since 1.5 also imports, tweaks, cleanup, autoruns and snapshot roll-backs are); HKLM needs administrator rights, as the change itself did.
 - **Cleaning the journal:** remove one entry, remove entries older than `HistoryDays` (default 60), clear all; old entries are also removed automatically, at most `HistoryKeep` (100) are kept. `History=0` (or the check box in Settings) switches the journal off.
 - Everything of 1.2.2 is included (one `.reg` per copied key, `.reg` extension of copied values, second CLSID of the classic context menu tweak).
 

@@ -1,4 +1,4 @@
-RegistryExtreme 1.4.2 - the Windows registry in Total Commander (file system plugin, 32 and 64 bit)
+RegistryExtreme 1.5 - the Windows registry in Total Commander (file system plugin, 32 and 64 bit)
 =====================================================================================================
 
 RegistryExtreme shows the Windows registry as a virtual folder in Network Neighborhood
@@ -13,7 +13,7 @@ Requires Windows 7 or later (snapshots: Windows 8 or later). Developed on Window
 Total Commander 11.58 (64-bit).
 
 INSTALLATION
-  Open RegistryExtreme-1.4.2.zip in Total Commander and confirm. Then: Network Neighborhood
+  Open RegistryExtreme-1.5.zip in Total Commander and confirm. Then: Network Neighborhood
   (\\\ in the command line) -> "RegistryExtreme", or type  cd \\\RegistryExtreme\
   The plugin keeps a few files next to itself, so its folder must be writable.
   Changing HKEY_LOCAL_MACHINE needs Total Commander to run as administrator.
@@ -82,7 +82,8 @@ SETTINGS (optional, RegistryExtreme.ini next to the plugin, see RegistryExtreme.
   ServiceRowsLast=1|0      service rows sort after the keys and values (default 1)
   TweaksDir=<folder>       where your own tweaks (.reg files) are (default: Tweaks next to the plugin)
   CopyKey=reg|single|folder F5 / drag of a key: reg = one .reg inside a folder (default), single = one .reg and no folder, folder = tree of value files
-  History=1|0  HistoryKeep=100  HistoryDays=60   journal of changes with Undo (root row "History")
+  History=1|0  HistoryKeep=100  HistoryDays=60   journal of changes with Undo (root row "History"): panel operations,
+                           value edits, .reg import, tweaks, cleanup, autoruns, snapshot roll-back
   SettingsEntry=1|0        the root row "Settings" (default 1)
   SnapshotDir=<folder>     where snapshots, Undo, Cleaner and Tweaks backups are kept (default: %USERPROFILE%\Snaps)
 
