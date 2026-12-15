@@ -1,5 +1,7 @@
 # RegistryExtreme — the Windows registry in Total Commander
 
+> **Warning: use at your own risk.** Editing, deleting, importing or cleaning the registry can stop Windows or a program from working, and the plugin cannot foresee every case. **Make a snapshot of the registry (or a Windows restore point) before you change anything.** The plugin keeps backups (`Deleted\`, `Snapshots\Auto\`, the History with Undo), but they are a net, not a guarantee. Never import all the files of `Deleted\` or `Snapshots\Auto\` at once: they hold the OLD state of what was changed. The software is provided "as is", without warranty of any kind.
+
 **RegistryExtreme** is a file system plugin (WFX) for [Total Commander](https://www.ghisler.com/) that shows the Windows registry as a virtual folder: **keys are folders, values are files**. You browse it with the same keys as any other panel, edit values in a small window that follows Total Commander's language and **dark theme**, search the whole registry, and — beyond what a registry browser usually does — take **snapshots**, **compare** them with the registry now and **roll back** the changes you choose, and **clean** the leftovers of programs that are gone, always with a backup first.
 
 - **Browse and edit.** Hives, keys and values with their own icons per value type, columns *Type, Size, Date, Value*, 32-bit and 64-bit views. Enter on a value opens an edit window for strings, multi-strings, DWORD / QWORD (Hex / Dec) and binary data. New values, new keys, rename, copy, move and delete work with the usual Total Commander keys.

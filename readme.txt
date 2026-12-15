@@ -1,6 +1,13 @@
 RegistryExtreme 1.6.5 - the Windows registry in Total Commander (file system plugin, 32 and 64 bit)
 =====================================================================================================
 
+WARNING: USE AT YOUR OWN RISK. Editing, deleting, importing or cleaning the registry can stop Windows or
+a program from working, and the plugin cannot foresee every case. Make a snapshot of the registry (or a
+Windows restore point) BEFORE you change anything. The plugin keeps backups (Deleted\, Snapshots\Auto\,
+the History with Undo), but they are a net, not a guarantee. Never import all the files of Deleted\ or
+Snapshots\Auto\ at once: they hold the OLD state of what was changed. The software is provided "as is",
+without warranty of any kind.
+
 RegistryExtreme shows the Windows registry as a virtual folder in Network Neighborhood
 ("RegistryExtreme"): keys are folders, values are files. You can edit values in a small window
 (strings, multi-strings, DWORD / QWORD with Hex / Dec, binary), create, delete, rename, copy and
