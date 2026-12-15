@@ -11,7 +11,7 @@
 - **Repair and tuning tools (1.1).** Load the registry hives of another Windows (offline repair), **Autoruns** with signature check, a **permissions** dialog, a catalogue of reversible **tweaks**, **compare two keys / `.reg` files** with a live **watch**, and the **registry of another computer**. See [Repair and tuning tools](#repair-and-tuning-tools).
 - Windows and messages in **English, Ukrainian and Russian** (follow Total Commander), light and dark theme, 32-bit and 64-bit, only system DLLs, no installer, no driver, no network (except the remote registry you ask for).
 
-Freeware. Version **1.6.4**. [Download](https://github.com/sergiokapone/tc-registryextreme/releases/latest)
+Freeware. Version **1.6.5**. [Download](https://github.com/sergiokapone/tc-registryextreme/releases/latest)
 
 [![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — RegistryExtreme is free; if it is useful to you, a small donation helps to keep it going.
 
@@ -41,7 +41,7 @@ Freeware. Version **1.6.4**. [Download](https://github.com/sergiokapone/tc-regis
 
 ## Installation
 
-1. Download `RegistryExtreme-1.6.4.zip` from the [releases page](https://github.com/sergiokapone/tc-registryextreme/releases/latest).
+1. Download `RegistryExtreme-1.6.5.zip` from the [releases page](https://github.com/sergiokapone/tc-registryextreme/releases/latest).
 2. Open the zip in Total Commander (Enter on it) and confirm the installation. Total Commander copies the plugin to its `plugins\wfx\RegistryExtreme` folder and registers it.
 3. Open **Network Neighborhood** (the "Network" button of the drive bar, or type `\\\` in the command line) and enter **RegistryExtreme**. Or type `cd \\\RegistryExtreme\` in the command line, or put that command on a button.
 
@@ -288,6 +288,10 @@ The settings are optional and live in `RegistryExtreme.ini` next to the plugin (
 | `Language` | `auto` (follow Total Commander, default), `uk`, `ru`, `en` |
 | `Theme` | `auto` (follow Total Commander's *DarkMode*, default), `light`, `dark` |
 | `View` | `0` native (default), `32` the 32-bit view, `64` the 64-bit view |
+| `AutoBackup` | `1` (default): a restore point of the branch before the first change in it (`Snapshots\Auto\`); `0` off |
+| `AutoKeep` / `AutoMaxMB` / `AutoMinutes` | how many restore points are kept (20) / the biggest branch that is kept, MB (64) / one point per branch per this many minutes (30) |
+| `ProtectSystemKeys` | `1` (default): ask before deleting or moving a system branch; `0` off |
+| `ReadOnly` | `0` (default); `1`: the plugin refuses every change |
 | `BackupDeleted` | `1` (default): save deleted keys and values as `.reg` in `Deleted\` first (values deleted one after another from one key share one file); `0` off |
 | `DeletedDays` | `30` (default): files in `Deleted\` older than this are removed when the plugin first deletes something in a session; `0` keeps them all |
 | `ShowRegeditEntry` | `1` (default): the ` -Open in regedit- ` row in every key; `0` hides it |
@@ -302,7 +306,7 @@ The settings are optional and live in `RegistryExtreme.ini` next to the plugin (
 | `SnapshotIgnore` | extra keys that snapshots skip, full paths separated by `;` |
 | `SnapshotDir` | folder for snapshots (and the `Undo` and `Cleaner` backups in it); env variables allowed, a relative path is relative to the plugin folder; default `%USERPROFILE%\Snaps` |
 
-**Files the plugin creates next to itself:** `Bookmarks.ini`, `Snapshots\` (`*.resnap`, with `Undo\` and `Cleaner\`), `Deleted\`.
+**Files the plugin creates next to itself:** `Bookmarks.ini`, `Snapshots\` (`*.resnap`, with `Undo\`, `Cleaner\` and `Auto\`), `Deleted\`.
 
 ## Safety and privacy
 
@@ -310,7 +314,11 @@ The settings are optional and live in `RegistryExtreme.ini` next to the plugin (
 - **Nothing is changed without your action.** The plugin only reads until you edit, delete, roll back, clean or import; the cleanup never selects anything for you; a hive is never deleted.
 - **No driver, no telemetry; network only if you connect to a remote registry.** It talks only to the Windows registry API and `reg.exe` (for `.reg` import) and starts regedit when you ask.
 - **Snapshots contain your registry data** (program settings, paths, possibly user names and keys). Treat the `.resnap` files like a copy of the registry before you share them.
-- Editing the registry can make a system or a program stop working. Take a snapshot of what you are about to change.
+- **Automatic restore points** (`AutoBackup=1`, the default). Before the first change inside a branch (`HKCU\Software\Vendor`, `HKLM\SOFTWARE\Vendor`, a service, ...) the plugin saves that branch as a `.reg` in `Snapshots\Auto\` (once per branch per 30 minutes, the newest 20 files are kept, a branch bigger than 64 MB is skipped). Double-click the file to put the branch back. The History (Undo) is the precise tool, the restore points are the net under it. Settings: `AutoKeep`, `AutoMaxMB`, `AutoMinutes`.
+- **Questions before the dangerous ones** (`ProtectSystemKeys=1`, the default): deleting or moving a direct child of a hive (`HKLM\SYSTEM`, `HKCU\Software`, ...) or a well-known system branch (`CurrentControlSet\Services`, `Winlogon`, `Windows\CurrentVersion`, ...) asks first, the default answer is No.
+- **Read-only mode** (`ReadOnly=1`): the plugin refuses every change (edit, new value, F5 / F6 / F7 / F8, import, rollback, cleanup, tweaks, autoruns). Browsing, search and export keep working. Handy when someone else uses your Total Commander.
+- **Never import all the files of `Deleted\` or `Snapshots\Auto\` at once.** They hold the OLD state of things that were changed, so importing many of them puts old values back over newer ones. Take the one file you need.
+- Editing the registry can make a system or a program stop working. The restore points above are made for you; for a big change still take a snapshot of the whole area.
 
 ## Limits
 
@@ -324,6 +332,16 @@ The settings are optional and live in `RegistryExtreme.ini` next to the plugin (
 - Developed on Windows 10 with Total Commander 11.58 (64-bit); the 32-bit build is built from the same source.
 
 ## Changelog
+
+### 1.6.5 (2026-12-15)
+
+#### Added
+- **Automatic restore points** (`AutoBackup`, on by default): before the first change in a branch it is saved as a `.reg` in `Snapshots\Auto\` (once per branch per 30 minutes, the newest 20 are kept, nothing over 64 MB).
+- **A question before deleting or moving a system branch** (`ProtectSystemKeys`, on by default): a direct child of a hive, `CurrentControlSet\Services`, `Winlogon`, `Windows\CurrentVersion` and similar. The default answer is No.
+- **Read-only mode** (`ReadOnly=1`): every change is refused. All new options are in the Settings window.
+
+#### Notes
+- Do not import the files of `Deleted\` or `Snapshots\Auto\` all at once: they are the old state of what was changed (issue #5).
 
 ### 1.6.4 (2026-12-15)
 
