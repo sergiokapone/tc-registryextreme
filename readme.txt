@@ -1,4 +1,4 @@
-RegistryExtreme 1.6.6 - the Windows registry in Total Commander (file system plugin, 32 and 64 bit)
+RegistryExtreme 1.6.7 - the Windows registry in Total Commander (file system plugin, 32 and 64 bit)
 =====================================================================================================
 
 WARNING: USE AT YOUR OWN RISK. Editing, deleting, importing or cleaning the registry can stop Windows or
@@ -24,7 +24,7 @@ Requires Windows 7 or later (snapshots: Windows 8 or later). Developed on Window
 Total Commander 11.58 (64-bit).
 
 INSTALLATION
-  Open RegistryExtreme-1.6.6.zip in Total Commander and confirm. Then: Network Neighborhood
+  Open RegistryExtreme-1.6.7.zip in Total Commander and confirm. Then: Network Neighborhood
   (\\\ in the command line) -> "RegistryExtreme", or type  cd \\\RegistryExtreme\
   The plugin keeps a few files next to itself, so its folder must be writable.
   Changing HKEY_LOCAL_MACHINE needs Total Commander to run as administrator.
