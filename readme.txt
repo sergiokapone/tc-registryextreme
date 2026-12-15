@@ -8,6 +8,10 @@ the History with Undo), but they are a net, not a guarantee. Never import all th
 Snapshots\Auto\ at once: they hold the OLD state of what was changed. The software is provided "as is",
 without warranty of any kind.
 
+Safety nets (see Settings): MassDeleteLimit=25 asks before a mass delete (more than 25 deletes in a row);
+AutoFullSnapshot=1 takes a full registry snapshot (about 10 s) before a mass delete, a big import, cleanup
+and rollback; ReadOnly=1 refuses every change; ProtectSystemKeys=1 asks before deleting system branches.
+
 RegistryExtreme shows the Windows registry as a virtual folder in Network Neighborhood
 ("RegistryExtreme"): keys are folders, values are files. You can edit values in a small window
 (strings, multi-strings, DWORD / QWORD with Hex / Dec, binary), create, delete, rename, copy and

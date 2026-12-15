@@ -293,6 +293,8 @@ The settings are optional and live in `RegistryExtreme.ini` next to the plugin (
 | `AutoBackup` | `1` (default): a restore point of the branch before the first change in it (`Snapshots\Auto\`); `0` off |
 | `AutoKeep` / `AutoMaxMB` / `AutoMinutes` | how many restore points are kept (20) / the biggest branch that is kept, MB (64) / one point per branch per this many minutes (30) |
 | `ProtectSystemKeys` | `1` (default): ask before deleting or moving a system branch; `0` off |
+| `MassDeleteLimit` | `25` (default): more than this many deletes in a row (gaps under 10 s) ask once, default answer No, and No stops the rest; `0` off |
+| `AutoFullSnapshot` / `FullKeep` / `FullSnapshotRoots` | `0` (default); `1` = a full snapshot of the registry (about 10 s, 25-30 MB) before a mass delete, a big `.reg` import (over 256 KB), cleanup and rollback, saved as `Auto full <time>.resnap` in the snapshot folder; the newest `FullKeep` (3) are kept; roots default to HKCU, HKLM\SOFTWARE, HKLM\SYSTEM, HKU |
 | `ReadOnly` | `0` (default); `1`: the plugin refuses every change |
 | `BackupDeleted` | `1` (default): save deleted keys and values as `.reg` in `Deleted\` first (values deleted one after another from one key share one file); `0` off |
 | `DeletedDays` | `30` (default): files in `Deleted\` older than this are removed when the plugin first deletes something in a session; `0` keeps them all |
@@ -318,6 +320,8 @@ The settings are optional and live in `RegistryExtreme.ini` next to the plugin (
 - **Snapshots contain your registry data** (program settings, paths, possibly user names and keys). Treat the `.resnap` files like a copy of the registry before you share them.
 - **Automatic restore points** (`AutoBackup=1`, the default). Before the first change inside a branch (`HKCU\Software\Vendor`, `HKLM\SOFTWARE\Vendor`, a service, ...) the plugin saves that branch as a `.reg` in `Snapshots\Auto\` (once per branch per 30 minutes, the newest 20 files are kept, a branch bigger than 64 MB is skipped). Double-click the file to put the branch back. The History (Undo) is the precise tool, the restore points are the net under it. Settings: `AutoKeep`, `AutoMaxMB`, `AutoMinutes`.
 - **Questions before the dangerous ones** (`ProtectSystemKeys=1`, the default): deleting or moving a direct child of a hive (`HKLM\SYSTEM`, `HKCU\Software`, ...) or a well-known system branch (`CurrentControlSet\Services`, `Winlogon`, `Windows\CurrentVersion`, ...) asks first, the default answer is No.
+- **Mass-delete guard** (`MassDeleteLimit=25`, the default): Total Commander deletes a selected folder key by key, so a mistaken F8 (or a move) on a whole branch looks like thousands of single deletes. After 25 deletes in a row the plugin asks once (default No); No stops the rest. Set `0` to switch it off.
+- **Full snapshot before the dangerous ones** (`AutoFullSnapshot=1`, off by default because it takes about 10 s): before a mass delete (after you answer Yes), a big `.reg` import, a cleanup or a rollback the plugin saves a snapshot of HKCU, HKLM\SOFTWARE, HKLM\SYSTEM and HKU as `Auto full <time>.resnap` in the snapshot folder (open it in the Snapshots window to compare or roll back). At most one per 10 minutes; the newest `FullKeep` (3) are kept.
 - **Read-only mode** (`ReadOnly=1`): the plugin refuses every change (edit, new value, F5 / F6 / F7 / F8, import, rollback, cleanup, tweaks, autoruns). Browsing, search and export keep working. Handy when someone else uses your Total Commander.
 - **Never import all the files of `Deleted\` or `Snapshots\Auto\` at once.** They hold the OLD state of things that were changed, so importing many of them puts old values back over newer ones. Take the one file you need.
 - Editing the registry can make a system or a program stop working. The restore points above are made for you; for a big change still take a snapshot of the whole area.
@@ -341,9 +345,13 @@ The settings are optional and live in `RegistryExtreme.ini` next to the plugin (
 - **Moving keys out of the registry deleted them.** Ctrl+Shift+F5, F6 and Shift+F6 on registry keys made Total Commander copy them and then delete the originals from the registry (found in issue #5: all keys of `HKEY_CLASSES_ROOT` were lost this way). The plugin now cancels such a move with a hint (copy with F5, delete with F8 when you are sure). Moving snapshot files still works.
 
 #### Added
+- **Mass-delete guard** (`MassDeleteLimit`, 25): after 25 deletes in a row (gaps under 10 s) the plugin asks once, default No; No stops the rest.
+- **Optional full registry snapshot** (`AutoFullSnapshot=1`, off by default, about 10 s): taken before a mass delete, a big `.reg` import, cleanup and rollback; the newest `FullKeep` (3) are kept as `Auto full <time>.resnap`.
 - **Automatic restore points** (`AutoBackup`, on by default): before the first change in a branch it is saved as a `.reg` in `Snapshots\Auto\` (once per branch per 30 minutes, the newest 20 are kept, nothing over 64 MB).
 - **A question before deleting or moving a system branch** (`ProtectSystemKeys`, on by default): a direct child of a hive, `CurrentControlSet\Services`, `Winlogon`, `Windows\CurrentVersion` and similar. The default answer is No.
 - **Read-only mode** (`ReadOnly=1`): every change is refused. All new options are in the Settings window.
+- **Mass-delete guard** (`MassDeleteLimit`, 25 by default): after that many deletes in a row the plugin asks once, default No.
+- **Optional full registry snapshot** (`AutoFullSnapshot=1`) before a mass delete, a big import, cleanup and rollback; the newest `FullKeep` (3) are kept.
 
 #### Notes
 - Do not import the files of `Deleted\` or `Snapshots\Auto\` all at once: they are the old state of what was changed (issue #5).
