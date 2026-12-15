@@ -342,7 +342,7 @@ The settings are optional and live in `RegistryExtreme.ini` next to the plugin (
 ### 1.6.5 (2026-12-15)
 
 #### Fixed
-- **F8 on a whole key ended with an error window** ("no access or file in use") on the rows every key shows (`-Add to bookmarks-`, `-Add Value-`, `-Open in regedit-`, `-Permissions-`): Total Commander tries to delete them with the folder. Deleting those rows is now a harmless no-op.
+- **F8 on a whole key ended with an error window** ("no access or file in use") on the rows every key shows (`-Search-`, `-Add Value-`, `-Open in regedit-`, `-Permissions-`, `-Add to bookmarks-`, `-Disconnect-`, `-Unload hive-`): Total Commander tries to delete them with the folder. Deleting those rows is now a harmless no-op.
 - **Moving keys out of the registry deleted them.** Ctrl+Shift+F5, F6 and Shift+F6 on registry keys made Total Commander copy them and then delete the originals from the registry (found in issue #5: all keys of `HKEY_CLASSES_ROOT` were lost this way). The plugin now cancels such a move with a hint (copy with F5, delete with F8 when you are sure). Moving snapshot files still works.
 
 #### Added
