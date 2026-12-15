@@ -11,7 +11,7 @@
 - **Repair and tuning tools (1.1).** Load the registry hives of another Windows (offline repair), **Autoruns** with signature check, a **permissions** dialog, a catalogue of reversible **tweaks**, **compare two keys / `.reg` files** with a live **watch**, and the **registry of another computer**. See [Repair and tuning tools](#repair-and-tuning-tools).
 - Windows and messages in **English, Ukrainian and Russian** (follow Total Commander), light and dark theme, 32-bit and 64-bit, only system DLLs, no installer, no driver, no network (except the remote registry you ask for).
 
-Freeware. Version **1.6.2**. [Download](https://github.com/sergiokapone/tc-registryextreme/releases/latest)
+Freeware. Version **1.6.3**. [Download](https://github.com/sergiokapone/tc-registryextreme/releases/latest)
 
 [![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — RegistryExtreme is free; if it is useful to you, a small donation helps to keep it going.
 
@@ -41,7 +41,7 @@ Freeware. Version **1.6.2**. [Download](https://github.com/sergiokapone/tc-regis
 
 ## Installation
 
-1. Download `RegistryExtreme-1.6.2.zip` from the [releases page](https://github.com/sergiokapone/tc-registryextreme/releases/latest).
+1. Download `RegistryExtreme-1.6.3.zip` from the [releases page](https://github.com/sergiokapone/tc-registryextreme/releases/latest).
 2. Open the zip in Total Commander (Enter on it) and confirm the installation. Total Commander copies the plugin to its `plugins\wfx\RegistryExtreme` folder and registers it.
 3. Open **Network Neighborhood** (the "Network" button of the drive bar, or type `\\\` in the command line) and enter **RegistryExtreme**. Or type `cd \\\RegistryExtreme\` in the command line, or put that command on a button.
 
@@ -288,7 +288,8 @@ The settings are optional and live in `RegistryExtreme.ini` next to the plugin (
 | `Language` | `auto` (follow Total Commander, default), `uk`, `ru`, `en` |
 | `Theme` | `auto` (follow Total Commander's *DarkMode*, default), `light`, `dark` |
 | `View` | `0` native (default), `32` the 32-bit view, `64` the 64-bit view |
-| `BackupDeleted` | `1` (default): save deleted keys and values as `.reg` in `Deleted\` first; `0` off |
+| `BackupDeleted` | `1` (default): save deleted keys and values as `.reg` in `Deleted\` first (values deleted one after another from one key share one file); `0` off |
+| `DeletedDays` | `30` (default): files in `Deleted\` older than this are removed when the plugin first deletes something in a session; `0` keeps them all |
 | `ShowRegeditEntry` | `1` (default): the ` -Open in regedit- ` row in every key; `0` hides it |
 | `TweaksDir` | folder of your own tweaks (`.reg` files shown in the Tweaks window); env variables allowed, a relative path is taken from the plugin folder; default `Tweaks` |
 | `CopyKey` | `reg` (default): F5 / drag of a key writes one `.reg` file with the whole key, inside a folder named like the key; `single`: the same `.reg` file without that folder; `folder`: a folder tree with a `.reg` fragment per value |
@@ -321,6 +322,18 @@ The settings are optional and live in `RegistryExtreme.ini` next to the plugin (
 - Developed on Windows 10 with Total Commander 11.58 (64-bit); the 32-bit build is built from the same source.
 
 ## Changelog
+
+### 1.6.3 (2026-12-15)
+
+#### Fixed
+- **The `Deleted` folder no longer fills up with one file per value.** TC deletes a selection one value at a time; values deleted one after another from the same key now go into one `.reg` file (a selection of 300 values used to leave 300 files).
+
+#### Added
+- **History:** several entries can be selected (Ctrl+A selects all); *Undo selected* and *Remove from journal* work on the whole selection, newest change first.
+- `DeletedDays` (default 30): files in `Deleted\` older than this are removed automatically; `0` keeps them all.
+
+#### Notes
+- A shortcut (Ctrl+Shift+F5) for bookmarks is not added yet: it is not known what Total Commander sends to a file system plugin for it. Bookmarks stay with the `bm` command and F7 in the `Bookmarks` folder.
 
 ### 1.6.2 (2026-12-15)
 
