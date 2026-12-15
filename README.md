@@ -337,6 +337,9 @@ The settings are optional and live in `RegistryExtreme.ini` next to the plugin (
 
 ### 1.6.5 (2026-12-15)
 
+#### Fixed
+- **Moving keys out of the registry deleted them.** Ctrl+Shift+F5, F6 and Shift+F6 on registry keys made Total Commander copy them and then delete the originals from the registry (found in issue #5: all keys of `HKEY_CLASSES_ROOT` were lost this way). The plugin now cancels such a move with a hint (copy with F5, delete with F8 when you are sure). Moving snapshot files still works.
+
 #### Added
 - **Automatic restore points** (`AutoBackup`, on by default): before the first change in a branch it is saved as a `.reg` in `Snapshots\Auto\` (once per branch per 30 minutes, the newest 20 are kept, nothing over 64 MB).
 - **A question before deleting or moving a system branch** (`ProtectSystemKeys`, on by default): a direct child of a hive, `CurrentControlSet\Services`, `Winlogon`, `Windows\CurrentVersion` and similar. The default answer is No.
