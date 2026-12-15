@@ -11,7 +11,7 @@
 - **Repair and tuning tools (1.1).** Load the registry hives of another Windows (offline repair), **Autoruns** with signature check, a **permissions** dialog, a catalogue of reversible **tweaks**, **compare two keys / `.reg` files** with a live **watch**, and the **registry of another computer**. See [Repair and tuning tools](#repair-and-tuning-tools).
 - Windows and messages in **English, Ukrainian and Russian** (follow Total Commander), light and dark theme, 32-bit and 64-bit, only system DLLs, no installer, no driver, no network (except the remote registry you ask for).
 
-Freeware. Version **1.6.3**. [Download](https://github.com/sergiokapone/tc-registryextreme/releases/latest)
+Freeware. Version **1.6.4**. [Download](https://github.com/sergiokapone/tc-registryextreme/releases/latest)
 
 [![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — RegistryExtreme is free; if it is useful to you, a small donation helps to keep it going.
 
@@ -41,7 +41,7 @@ Freeware. Version **1.6.3**. [Download](https://github.com/sergiokapone/tc-regis
 
 ## Installation
 
-1. Download `RegistryExtreme-1.6.3.zip` from the [releases page](https://github.com/sergiokapone/tc-registryextreme/releases/latest).
+1. Download `RegistryExtreme-1.6.4.zip` from the [releases page](https://github.com/sergiokapone/tc-registryextreme/releases/latest).
 2. Open the zip in Total Commander (Enter on it) and confirm the installation. Total Commander copies the plugin to its `plugins\wfx\RegistryExtreme` folder and registers it.
 3. Open **Network Neighborhood** (the "Network" button of the drive bar, or type `\\\` in the command line) and enter **RegistryExtreme**. Or type `cd \\\RegistryExtreme\` in the command line, or put that command on a button.
 
@@ -291,6 +291,8 @@ The settings are optional and live in `RegistryExtreme.ini` next to the plugin (
 | `BackupDeleted` | `1` (default): save deleted keys and values as `.reg` in `Deleted\` first (values deleted one after another from one key share one file); `0` off |
 | `DeletedDays` | `30` (default): files in `Deleted\` older than this are removed when the plugin first deletes something in a session; `0` keeps them all |
 | `ShowRegeditEntry` | `1` (default): the ` -Open in regedit- ` row in every key; `0` hides it |
+| `ShowBookmarkEntry` | `1` (default): the ` -Add to bookmarks- ` row in every key; `0` hides it |
+| `HelpEntry` | `1` (default): the `Help.md` row in the root (the manual); `0` hides it |
 | `TweaksDir` | folder of your own tweaks (`.reg` files shown in the Tweaks window); env variables allowed, a relative path is taken from the plugin folder; default `Tweaks` |
 | `CopyKey` | `reg` (default): F5 / drag of a key writes one `.reg` file with the whole key, inside a folder named like the key; `single`: the same `.reg` file without that folder; `folder`: a folder tree with a `.reg` fragment per value |
 | `History` | `1` (default): journal of every change made by the plugin, with Undo (root row `History`); `0` off |
@@ -322,6 +324,13 @@ The settings are optional and live in `RegistryExtreme.ini` next to the plugin (
 - Developed on Windows 10 with Total Commander 11.58 (64-bit); the 32-bit build is built from the same source.
 
 ## Changelog
+
+### 1.6.4 (2026-12-15)
+
+#### Added
+- **A row ` -Add to bookmarks- ` in every key** (next to ` -Open in regedit- `): Enter bookmarks the key you are in. Hide it with `ShowBookmarkEntry=0` (also in Settings). Issue #5.
+- **A row `Help.md` in the root**: F3 or Enter shows a short manual (keys, rows, commands, bookmarks, History) in the language of the plugin. Hide it with `HelpEntry=0` (also in Settings).
+- Two new icons for these rows.
 
 ### 1.6.3 (2026-12-15)
 
