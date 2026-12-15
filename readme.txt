@@ -1,4 +1,4 @@
-RegistryExtreme 1.6 - the Windows registry in Total Commander (file system plugin, 32 and 64 bit)
+RegistryExtreme 1.6.1 - the Windows registry in Total Commander (file system plugin, 32 and 64 bit)
 =====================================================================================================
 
 RegistryExtreme shows the Windows registry as a virtual folder in Network Neighborhood
@@ -13,7 +13,7 @@ Requires Windows 7 or later (snapshots: Windows 8 or later). Developed on Window
 Total Commander 11.58 (64-bit).
 
 INSTALLATION
-  Open RegistryExtreme-1.6.zip in Total Commander and confirm. Then: Network Neighborhood
+  Open RegistryExtreme-1.6.1.zip in Total Commander and confirm. Then: Network Neighborhood
   (\\\ in the command line) -> "RegistryExtreme", or type  cd \\\RegistryExtreme\
   The plugin keeps a few files next to itself, so its folder must be writable.
   Changing HKEY_LOCAL_MACHINE needs Total Commander to run as administrator.
@@ -42,7 +42,7 @@ REPAIR AND TUNING TOOLS (1.1)
                     (one file, or all hives of a ...\System32\config folder); -Unload hive- or: unload all
   Autoruns        everything that starts with Windows (Run, Winlogon, AppInit, IFEO, services, drivers,
                     shell extensions, Active Setup, Startup folders, logon tasks) with file / signature /
-                    company check, tabs by category, program icons, VirusTotal lookup; disable a Run entry,
+                    company check, filter, tabs by category, program icons, VirusTotal lookup; disable a Run entry,
                     delete what is safe (.reg backup first)
   -Permissions-     the Windows permissions / owner dialog for the key
   Tweaks          reversible settings (Explorer, taskbar, privacy, system) with a .reg backup first;
