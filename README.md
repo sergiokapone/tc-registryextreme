@@ -344,7 +344,7 @@ The settings are optional and live in `RegistryExtreme.ini` next to the plugin (
 
 #### Added
 - **External translations (`lang\*.lng`).** All UI strings are now stored in UTF-8 `lang\*.lng` files (`en.lng` template, `uk.lng`, `ru.lng`) with built-in English fallback, pluralization rules (`en`, `slavic`, `polish`, `czech`, `french`, `none`), format-specifier validation, and automatic discovery in the Settings window. Adding a new language only requires copying `lang\en.lng` to `lang\<code>.lng`.
-- **Unified per-monitor DPI UI.** Every window and message box now uses per-monitor DPI (`GetDpiForWindow` / `SystemParametersInfoForDpi`), monitor work-area clamping, smooth rounded buttons, accessible native checkboxes/radio buttons, and scrollable long message boxes (`Ctrl+C` copies the text).
+- **Unified per-monitor DPI UI.** Every window and message box now uses per-monitor DPI (`GetDpiForWindow` / `SystemParametersInfoForDpi`), monitor work-area clamping, crisp rectangular themed buttons, accessible native checkboxes/radio buttons, and scrollable long message boxes (`Ctrl+C` copies the text).
 - **Tabbed Settings window.** Reorganized into 3 compact tabs (*General*, *Safety & backups*, *Paths & snapshots*; `Ctrl+Tab` switches tabs) so the dialog fits comfortably on high-DPI displays, with modern folder pickers (`IFileOpenDialog`) for `SnapshotDir` and `TweaksDir` and immediate language reload on save.
 - **History window:** column sorting and keyboard shortcuts (`Enter` / `Del`), plus dark ListView header styling.
 - **Permissions dialog:** localized access-right and inheritance labels.
