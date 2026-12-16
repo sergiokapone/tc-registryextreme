@@ -1,6 +1,6 @@
 ; RegistryExtreme.ini - put next to RegistryExtreme.wfx64 (all keys are optional; the defaults are shown)
 [RegistryExtreme]
-; auto = follow Total Commander's language; or uk / ru / en
+; auto = follow Total Commander's language; en is built in, or any code matching lang\<code>.lng (e.g. uk, ru)
 Language=auto
 ; registry view: 0 = native for the plugin bitness, 32 = 32-bit view (Wow6432Node), 64 = 64-bit view
 View=0

@@ -1,4 +1,4 @@
-RegistryExtreme 1.7 - the Windows registry in Total Commander (file system plugin, 32 and 64 bit)
+RegistryExtreme 1.8 - the Windows registry in Total Commander (file system plugin, 32 and 64 bit)
 =====================================================================================================
 
 WARNING: USE AT YOUR OWN RISK. Editing, deleting, importing or cleaning the registry can stop Windows or
@@ -18,13 +18,14 @@ RegistryExtreme shows the Windows registry as a virtual folder in Network Neighb
 move keys and values, search the whole registry, take snapshots, compare them with the registry
 now and roll back the changes you choose, and clean the leftovers of programs that are gone.
 Everything that is deleted, rolled back or cleaned is saved as a .reg file first.
-Windows and messages follow the language (English, Ukrainian, Russian) and the dark theme of
-Total Commander. Only system DLLs; no installer, no driver, no network (except the remote registry you ask for).
+Windows and messages follow the language (external lang\*.lng files: English, Ukrainian, Russian,
+or your own) and the dark theme of Total Commander. Only system DLLs; no installer, no driver, no
+network (except the remote registry you ask for).
 Requires Windows 7 or later (snapshots: Windows 8 or later). Developed on Windows 10 and
 Total Commander 11.58 (64-bit).
 
 INSTALLATION
-  Open RegistryExtreme-1.7.zip in Total Commander and confirm. Then: Network Neighborhood
+  Open RegistryExtreme-1.8.zip in Total Commander and confirm. Then: Network Neighborhood
   (\\\ in the command line) -> "RegistryExtreme", or type  cd \\\RegistryExtreme\
   The plugin keeps a few files next to itself, so its folder must be writable.
   Changing HKEY_LOCAL_MACHINE needs Total Commander to run as administrator.
@@ -89,7 +90,8 @@ CLEANUP
   entries are saved to Snapshots\Cleaner\*.reg before they are deleted.
 
 SETTINGS (optional, RegistryExtreme.ini next to the plugin, see RegistryExtreme.ini.example)
-  Language=auto|uk|ru|en   Theme=auto|light|dark   View=0|32|64   BackupDeleted=1|0
+  Language=auto|<code>     auto = follow TC; en is built in, or any lang\<code>.lng (uk, ru, ...)
+  Theme=auto|light|dark    View=0|32|64   BackupDeleted=1|0
   ShowRegeditEntry=1|0     SnapshotIgnore=<key>;<key>
   ServiceRowsLast=1|0      service rows sort after the keys and values (default 1)
   TweaksDir=<folder>       where your own tweaks (.reg files) are (default: Tweaks next to the plugin)

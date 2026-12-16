@@ -11,9 +11,9 @@
 - **Cleanup** that only lists references to files that are **definitely gone** (leftover uninstall entries, App Paths, autorun entries, MUICache, SharedDLLs); you choose what to delete.
 - **Bookmarks**, **`.reg` import** (F5 of a `.reg` file into the plugin), **export of a key** to one `.reg` file, a row **Open in regedit** in every key.
 - **Repair and tuning tools (1.1).** Load the registry hives of another Windows (offline repair), **Autoruns** with signature check, a **permissions** dialog, a catalogue of reversible **tweaks**, **compare two keys / `.reg` files** with a live **watch**, and the **registry of another computer**. See [Repair and tuning tools](#repair-and-tuning-tools).
-- Windows and messages in **English, Ukrainian and Russian** (follow Total Commander), light and dark theme, 32-bit and 64-bit, only system DLLs, no installer, no driver, no network (except the remote registry you ask for).
+- Windows and messages in **English, Ukrainian and Russian** (external `lang\*.lng` files — easy to add your own language; follows Total Commander), light and dark theme, per-monitor DPI scaling, 32-bit and 64-bit, only system DLLs, no installer, no driver, no network (except the remote registry you ask for).
 
-Freeware. Version **1.7**. [Download](https://github.com/sergiokapone/tc-registryextreme/releases/latest)
+Freeware. Version **1.8**. [Download](https://github.com/sergiokapone/tc-registryextreme/releases/latest)
 
 [![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — RegistryExtreme is free; if it is useful to you, a small donation helps to keep it going.
 
@@ -43,7 +43,7 @@ Freeware. Version **1.7**. [Download](https://github.com/sergiokapone/tc-registr
 
 ## Installation
 
-1. Download `RegistryExtreme-1.7.zip` from the [releases page](https://github.com/sergiokapone/tc-registryextreme/releases/latest).
+1. Download `RegistryExtreme-1.8.zip` from the [releases page](https://github.com/sergiokapone/tc-registryextreme/releases/latest).
 2. Open the zip in Total Commander (Enter on it) and confirm the installation. Total Commander copies the plugin to its `plugins\wfx\RegistryExtreme` folder and registers it.
 3. Open **Network Neighborhood** (the "Network" button of the drive bar, or type `\\\` in the command line) and enter **RegistryExtreme**. Or type `cd \\\RegistryExtreme\` in the command line, or put that command on a button.
 
@@ -287,7 +287,7 @@ The settings are optional and live in `RegistryExtreme.ini` next to the plugin (
 
 | Key | Meaning |
 |---|---|
-| `Language` | `auto` (follow Total Commander, default), `uk`, `ru`, `en` |
+| `Language` | `auto` (follow Total Commander, default); `en` is built in, or any language code matching `lang\<code>.lng` (`uk`, `ru`, or your own translation) |
 | `Theme` | `auto` (follow Total Commander's *DarkMode*, default), `light`, `dark` |
 | `View` | `0` native (default), `32` the 32-bit view, `64` the 64-bit view |
 | `AutoBackup` | `1` (default): a restore point of the branch before the first change in it (`Snapshots\Auto\`); `0` off |
@@ -339,6 +339,23 @@ The settings are optional and live in `RegistryExtreme.ini` next to the plugin (
 - Developed on Windows 10 with Total Commander 11.58 (64-bit); the 32-bit build is built from the same source.
 
 ## Changelog
+
+### 1.8 (2026-12-16)
+
+#### Added
+- **External translations (`lang\*.lng`).** All UI strings are now stored in UTF-8 `lang\*.lng` files (`en.lng` template, `uk.lng`, `ru.lng`) with built-in English fallback, pluralization rules (`en`, `slavic`, `polish`, `czech`, `french`, `none`), format-specifier validation, and automatic discovery in the Settings window. Adding a new language only requires copying `lang\en.lng` to `lang\<code>.lng`.
+- **Unified per-monitor DPI UI.** Every window and message box now uses per-monitor DPI (`GetDpiForWindow` / `SystemParametersInfoForDpi`), monitor work-area clamping, smooth rounded buttons, accessible native checkboxes/radio buttons, and scrollable long message boxes (`Ctrl+C` copies the text).
+- **Tabbed Settings window.** Reorganized into 3 compact tabs (*General*, *Safety & backups*, *Paths & snapshots*; `Ctrl+Tab` switches tabs) so the dialog fits comfortably on high-DPI displays, with modern folder pickers (`IFileOpenDialog`) for `SnapshotDir` and `TweaksDir` and immediate language reload on save.
+- **History window:** column sorting and keyboard shortcuts (`Enter` / `Del`), plus dark ListView header styling.
+- **Permissions dialog:** localized access-right and inheritance labels.
+
+#### Fixed
+- **Settings overflow at ≥ 150% DPI** (the previous 21-row vertical stack exceeded 1080p height).
+- **Button overlaps at minimum window widths** in Autoruns (`VirusTotal` / `Close`) and History (`Clear journal` / `Close`), and squeezed date boxes in Search.
+- **Binary value editor** widened so 16 hex bytes no longer wrap awkwardly onto a second line; fixed `0x` hex-prefix parsing when switching between Decimal and Hexadecimal.
+- **Search context menu:** disabled *Edit value* and *Copy value* on key rows.
+- **Tweaks:** fixed out-of-bounds language indexing with 4th+ `.lng` languages; custom `.reg` tweaks now match `; Name.<code>:` / `; Description.<code>:` dynamically for any language code.
+- **Stability:** removed global thread-argument race in Compare; fixed writing into a `const` buffer when adding a bookmark from a hive root.
 
 ### 1.7 (2026-12-16)
 
