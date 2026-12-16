@@ -13,7 +13,7 @@
 - **Repair and tuning tools (1.1).** Load the registry hives of another Windows (offline repair), **Autoruns** with signature check, a **permissions** dialog, a catalogue of reversible **tweaks**, **compare two keys / `.reg` files** with a live **watch**, and the **registry of another computer**. See [Repair and tuning tools](#repair-and-tuning-tools).
 - Windows and messages in **English, Ukrainian and Russian** (follow Total Commander), light and dark theme, 32-bit and 64-bit, only system DLLs, no installer, no driver, no network (except the remote registry you ask for).
 
-Freeware. Version **1.6.7**. [Download](https://github.com/sergiokapone/tc-registryextreme/releases/latest)
+Freeware. Version **1.7**. [Download](https://github.com/sergiokapone/tc-registryextreme/releases/latest)
 
 [![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — RegistryExtreme is free; if it is useful to you, a small donation helps to keep it going.
 
@@ -43,7 +43,7 @@ Freeware. Version **1.6.7**. [Download](https://github.com/sergiokapone/tc-regis
 
 ## Installation
 
-1. Download `RegistryExtreme-1.6.7.zip` from the [releases page](https://github.com/sergiokapone/tc-registryextreme/releases/latest).
+1. Download `RegistryExtreme-1.7.zip` from the [releases page](https://github.com/sergiokapone/tc-registryextreme/releases/latest).
 2. Open the zip in Total Commander (Enter on it) and confirm the installation. Total Commander copies the plugin to its `plugins\wfx\RegistryExtreme` folder and registers it.
 3. Open **Network Neighborhood** (the "Network" button of the drive bar, or type `\\\` in the command line) and enter **RegistryExtreme**. Or type `cd \\\RegistryExtreme\` in the command line, or put that command on a button.
 
@@ -79,7 +79,7 @@ For your own column sets the content fields are `type`, `value` and `path` (`[=<
 
 In the root there are also `Cleanup`, `Autoruns`, `Tweaks`, `Compare keys`, `Load hive`, `Connect remote`, `Settings`, the folders `Bookmarks` and `Snapshots`, and one more pair of hives for every computer you connect to.
 
-Characters that cannot stand in a file name (`\ / : * ? " < > |`) are shown as look-alike Unicode characters in key and value names and are converted back when you open or copy the item. Names longer than 259 characters are cut (a limit of the plugin interface).
+Characters that cannot stand in a file name (`\ / : * ? " < > |`) are shown as look-alike Unicode characters in key and value names and are converted back when you open or copy the item. A name that itself holds such a look-alike shows it with `‵` before it. Names longer than 259 characters are cut (a limit of the plugin interface).
 
 **32-bit and 64-bit views.** The 64-bit plugin sees the native registry; `View=32` in the ini shows the 32-bit view (`Wow6432Node`) and `View=64` forces the 64-bit one.
 
@@ -92,7 +92,7 @@ Enter (or a double click) on a value opens the edit window; it has the type in i
 | Type | How it is edited |
 |---|---|
 | `REG_SZ`, `REG_EXPAND_SZ` | one line |
-| `REG_MULTI_SZ` | one string per line; empty lines are dropped |
+| `REG_MULTI_SZ` | one string per line; empty lines are kept as empty strings |
 | `REG_DWORD`, `REG_QWORD` | a number; the **Hex / Dec** button switches the notation and converts what you typed; `0x` is accepted in any notation; a number too large for a DWORD is refused |
 | `REG_BINARY` and the others | hex bytes, 16 per line (`0a ff 10 …`); anything else is refused and the value is not changed |
 
@@ -283,7 +283,7 @@ In the search, compare and cleanup windows: **Esc** closes, **Ctrl+A** selects a
 
 ## Settings
 
-The settings are optional and live in `RegistryExtreme.ini` next to the plugin (see `RegistryExtreme.ini.example`). The easy way is the root row **`Settings`**: it opens a window with all of them, and writes only the keys you changed. The table below lists the keys for editing by hand.
+The settings are optional and live in `RegistryExtreme.ini` next to the plugin (see `RegistryExtreme.ini.example`). The easy way is the root row **`Settings`**: it opens a window with all of them (and the version of the plugin), and writes only the keys you changed. The table below lists the keys for editing by hand.
 
 | Key | Meaning |
 |---|---|
@@ -314,6 +314,7 @@ The settings are optional and live in `RegistryExtreme.ini` next to the plugin (
 
 ## Safety and privacy
 
+- **No copy, no silent delete.** When a complete copy cannot be saved, the plugin asks before deleting; an Undo whose copy is incomplete deletes nothing.
 - **Backups first.** Delete (F8) → `Deleted\*.reg`; rollback → `Snapshots\Undo\*.reg`; cleanup → `Snapshots\Cleaner\*.reg`. They are ordinary `.reg` files: double-click to restore.
 - **Nothing is changed without your action.** The plugin only reads until you edit, delete, roll back, clean or import; the cleanup never selects anything for you; a hive is never deleted.
 - **No driver, no telemetry; network only if you connect to a remote registry.** It talks only to the Windows registry API and `reg.exe` (for `.reg` import) and starts regedit when you ask.
@@ -338,6 +339,40 @@ The settings are optional and live in `RegistryExtreme.ini` next to the plugin (
 - Developed on Windows 10 with Total Commander 11.58 (64-bit); the 32-bit build is built from the same source.
 
 ## Changelog
+
+### 1.7 (2026-12-16)
+
+A review of the whole code. Several of the fixed bugs could **lose data**: please update.
+
+#### Added
+- **The version is shown in the Settings window.**
+- **A question before deleting without a complete safety copy** (a part of the key cannot be read, or the copy file cannot be written). The default answer is No.
+- A `.reg` export says when parts of the key could not be read.
+
+#### Fixed: data could be lost
+- **Renaming a key only in letter case** (`foo` → `Foo`) deleted the key with everything in it and reported success.
+- **A change of letter case in a Cyrillic value name** removed the value (Cyrillic letters were compared case-sensitively).
+- **Renaming a value that has the same name as a key** acted on the key and removed it.
+- **A value with `\` in its name** (SharedDLLs, MuiCache, MountedDevices): deleting it could delete another value of a sub key; F3 and F5 did not work on it.
+- **Moving a key into its own sub key** copied it into itself without end.
+- **"No" to deleting a system branch** came only after its contents were gone; the question is now asked first.
+- **Undo could delete keys it had not saved** (keys that cannot be read). With an incomplete copy it now deletes nothing and only writes back what was saved.
+- **A roll back to a snapshot could delete keys that existed all along** and only could not be read when the snapshot was taken.
+- **Values named with the look-alike characters** `∕ ꞉ ∗` could make an action hit another value; such a character is now shown with `‵` before it.
+- Two deleted keys with the same name could overwrite each other's copy in `Deleted\`.
+- The **multi-string editor** showed nothing after the first empty line and dropped empty lines when saving.
+
+#### Fixed: other
+- **F7 crashed Total Commander** with `History=0` or in a remote registry.
+- A large F8 filled the History with one entry per item and pushed out everything older; one F8 is now one entry.
+- Cleanup with `View=32` scanned one registry view and deleted in another.
+- Bookmarks: renaming only in letter case removed the bookmark; two keys with the same name shared one bookmark.
+- `quote goto` with the path of a value did not arrive when the key name has a special character.
+- Autoruns stopped listing after a very long command.
+- A value named like a key had the folder icon; a compare with an unreadable snapshot showed "no differences"; tweaks handled only 64 selected rows, and their backup `.reg` did not escape quotes in names; a move done only half now reports it and stays in the History.
+
+#### Notes
+- Snapshots made with an earlier version do not mark the keys that could not be read. **Take a new snapshot before you roll back.**
 
 ### 1.6.7 (2026-12-15)
 
