@@ -13,7 +13,7 @@
 - **Repair and tuning tools (1.1).** Load the registry hives of another Windows (offline repair), **Autoruns** with signature check, a **permissions** dialog, a catalogue of reversible **tweaks**, **compare two keys / `.reg` files** with a live **watch**, and the **registry of another computer**. See [Repair and tuning tools](#repair-and-tuning-tools).
 - Windows and messages in **English, Ukrainian and Russian** (external `lang\*.lng` files — easy to add your own language; follows Total Commander), light and dark theme, per-monitor DPI scaling, 32-bit and 64-bit, only system DLLs, no installer, no driver, no network (except the remote registry you ask for).
 
-Freeware. Version **1.8**. [Download](https://github.com/sergiokapone/tc-registryextreme/releases/latest)
+Freeware. Version **1.8.1**. [Download](https://github.com/sergiokapone/tc-registryextreme/releases/latest)
 
 [![Support the author](https://img.shields.io/badge/Support-monobank%20jar-ffcc00?logo=buymeacoffee&logoColor=black)](https://send.monobank.ua/jar/7EiyaxfeWZ) — RegistryExtreme is free; if it is useful to you, a small donation helps to keep it going.
 
@@ -43,7 +43,7 @@ Freeware. Version **1.8**. [Download](https://github.com/sergiokapone/tc-registr
 
 ## Installation
 
-1. Download `RegistryExtreme-1.8.zip` from the [releases page](https://github.com/sergiokapone/tc-registryextreme/releases/latest).
+1. Download `RegistryExtreme-1.8.1.zip` from the [releases page](https://github.com/sergiokapone/tc-registryextreme/releases/latest).
 2. Open the zip in Total Commander (Enter on it) and confirm the installation. Total Commander copies the plugin to its `plugins\wfx\RegistryExtreme` folder and registers it.
 3. Open **Network Neighborhood** (the "Network" button of the drive bar, or type `\\\` in the command line) and enter **RegistryExtreme**. Or type `cd \\\RegistryExtreme\` in the command line, or put that command on a button.
 
@@ -339,6 +339,13 @@ The settings are optional and live in `RegistryExtreme.ini` next to the plugin (
 - Developed on Windows 10 with Total Commander 11.58 (64-bit); the 32-bit build is built from the same source.
 
 ## Changelog
+
+### 1.8.1 (2026-12-27)
+
+#### Fixed
+- **Tweaks — "Instant menus" crash on Revert:** fixed a `NULL` off-value (`MenuShowDelay` now reverts properly to `"400"` instead of crashing Total Commander).
+- **Binary column preview:** fixed missing `...` truncation suffix on long `REG_BINARY` values (it was previously written past the NUL terminator).
+- **`quote goto` with plugin prefix:** fixed stripping `\\RegistryExtreme\` / `\\\RegistryExtreme\` paths (previously stripped only 11 characters instead of the full prefix).
 
 ### 1.8 (2026-12-16)
 
